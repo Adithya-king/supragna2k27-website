@@ -224,3 +224,5 @@ a.medallion:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 0 0 3
   .medallion { --size: 136px; }
   .medallion b { font-size: 18px; }
 }
+.dragon-loading { position: fixed; right: 18px; bottom: 18px; z-index: 5; padding: 6px 10px; color: var(--gold); background: rgba(18, 6, 7, .85); font-size: 12px; letter-spacing: .04em; pointer-events: none; }
+
