@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { SITE_URL, SITE_DESCRIPTION, ROUTE_TITLES, canonicalUrl } from '../src/site/siteConfig.ts';
+import { DRAGON_MODEL_ASSET } from '../src/dragon/modelAsset.ts';
 export { ROUTE_TITLES };
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 export async function writeRouteShells(directory = 'dist') {
@@ -10,7 +11,10 @@ export async function writeRouteShells(directory = 'dist') {
     const url = canonicalUrl(route);
     const preload = route ? '' : `<link rel="preload" as="image" href="${assetBase}images/intro/torii.webp" fetchpriority="high"><link rel="preload" as="image" href="${assetBase}images/japanese-v2/logo.webp" imagesrcset="${assetBase}images/japanese-v2/logo-620.webp 620w, ${assetBase}images/japanese-v2/logo.webp 1774w" imagesizes="(max-width: 760px) min(620px, calc(100vw - 40px)), (max-width: 1265px) 49vw, 620px" fetchpriority="low">`;
     const head = `${preload}<title data-static-metadata>${escape(title)}</title><meta data-static-metadata name="description" content="${escape(SITE_DESCRIPTION)}">${notFound ? '<meta data-static-metadata name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}`;
-    return template.replace('</head>', `${head}</head>`)
+    // Only entry routes that display the dragon need the model before JavaScript runs.
+    const modelPreload = ['', 'events', 'schools', 'aboutus'].includes(route)
+      ? `<link rel="preload" as="fetch" href="${assetBase}${DRAGON_MODEL_ASSET}" crossorigin="anonymous" fetchpriority="low">` : '';
+    return template.replace('</head>', `${modelPreload}${head}</head>`)
       .replace(/(<meta property="og:title" content=")[^"]*/, `$1${escape(title)}`)
       .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
       .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${escape(title)}`)

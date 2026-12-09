@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ROUTE_TITLES, writeRouteShells } from './route-shells.mjs';
+import { DRAGON_MODEL_ASSET } from '../src/dragon/modelAsset.ts';
 
 test('each public route has crawler metadata and retains prefixed production assets', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'supragna-shell-'));
@@ -17,6 +18,11 @@ test('each public route has crawler metadata and retains prefixed production ass
       assert(html.includes('/supragna2k27-website/assets/app.js'));
       assert(!html.includes('content="old"'));
       assert.equal(html.includes('rel="preload" as="image"'), route === '');
+      assert.equal(html.includes('rel="preload" as="fetch"'), ['', 'events', 'schools', 'aboutus'].includes(route));
+      if (['', 'events', 'schools', 'aboutus'].includes(route)) {
+        assert(html.includes(`href="/supragna2k27-website/${DRAGON_MODEL_ASSET}" crossorigin="anonymous" fetchpriority="low"`));
+        assert.equal(html.split(DRAGON_MODEL_ASSET).length - 1, 1);
+      }
       if (!route) {
         assert(html.includes('/supragna2k27-website/images/intro/torii.webp'));
         assert(html.includes('imagesrcset="/supragna2k27-website/images/japanese-v2/logo-620.webp 620w'));
@@ -25,6 +31,7 @@ test('each public route has crawler metadata and retains prefixed production ass
     const missing = await readFile(join(directory, '404.html'), 'utf8');
     assert(missing.includes('name="robots" content="noindex"'));
     assert(!missing.includes('rel="canonical"'));
+    assert(!missing.includes(DRAGON_MODEL_ASSET));
     const sitemap = await readFile(join(directory, 'sitemap.xml'), 'utf8');
     assert(sitemap.includes('https://supragna.in/schools/'));
     assert(!sitemap.includes('/gallery'));

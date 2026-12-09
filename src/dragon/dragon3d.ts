@@ -1,4 +1,5 @@
 import { ownDragonMaterials } from './materialOwnership';
+import { DRAGON_MODEL_ASSET } from './modelAsset';
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -15,7 +16,7 @@ let model: Promise<GLTF> | undefined;
 /** Red Chinese Dragon with its Blender skin and hair animation. */
 export function loadDragon() {
   return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/red-chinese-dragon.glb?v=compact-7`)
+    .loadAsync(`${import.meta.env.BASE_URL}${DRAGON_MODEL_ASSET}`)
     .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
     .catch(error => { model = undefined; throw error; });
 }
