@@ -1,7 +1,7 @@
 import { SITE_URL } from '../site/siteConfig';
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import PageMetadata from '../site/PageMetadata';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import bgMusic from '/sounds/bg-music2.mp3';
 import DragonTrail from '../dragon/LazyDragonTrail';
@@ -25,6 +25,11 @@ export default function Home() {
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
 
+  useEffect(() => {
+    // Download and decode during the intro; the renderer still mounts after Enter.
+    void import('../dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {});
+  }, []);
+
   const toggleMusic = (force?: boolean) => {
     const a = audio.current;
     if (!a) return;
@@ -43,7 +48,7 @@ export default function Home() {
           <Intro onEnter={() => {
             setEntering(true);
             introDone = true; toggleMusic(true);
-            // Begin loading during the gate exit, never animate a hidden dragon behind the intro.
+            // Retry a failed preload on Enter without starting a hidden renderer.
             void import('../dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {});
           }} onDone={() => setIntro(false)} />
       )}

@@ -1,4 +1,5 @@
 import { canvas2d } from '../utils/canvas';
+import DragonLoading from './DragonLoading';
 import { useEffect, useRef, useState } from 'react';
 import type { Pt } from './draw';
 import { Dragon3D, loadDragon } from './dragon3d';
@@ -22,6 +23,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
   const ref = useRef<HTMLCanvasElement>(null);
   const glRef = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const cv = ref.current!;
@@ -42,9 +44,10 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     // Decoration must never prevent navigation, reading or registration.
     if (!d3) { setFailed(true); return; }
     const gl = glRef.current!;
-    const onError = () => setFailed(true), onReady = () => setFailed(false);
+    const onError = () => setFailed(true), onReady = () => { setFailed(false); setReady(true); };
     gl.addEventListener('dragonerror', onError);
     gl.addEventListener('dragonready', onReady);
+    setReady(d3.ready);
 
     const build = () => {
       const previousTarget = path ? target() : NaN;
@@ -263,6 +266,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
 
   return (
     <>
+      {!ready && !failed && <DragonLoading />}
       {failed && <img className="dragon-fallback" src={`${import.meta.env.BASE_URL}images/dragon-head.webp`} alt="" aria-hidden="true" />}
       <canvas ref={glRef} className="dragon-canvas" aria-hidden="true" />
       <canvas ref={ref} className="dragon-canvas dragon-breath-canvas" aria-hidden="true" />
