@@ -14,11 +14,16 @@ export default defineConfig({
   envPrefix: ['VITE_'],
   define: { 'import.meta.env.VITE_SITE_URL': JSON.stringify(SITE_URL) },
   plugins: [react(), {
-    name: 'production-content-security-policy',
+    name: 'official-site-html-metadata',
     transformIndexHtml(html) {
-      html = html.replaceAll('__OFFICIAL_SITE_URL__', SITE_URL)
+      return html.replaceAll('__OFFICIAL_SITE_URL__', SITE_URL)
         .replace(/(<meta\s+(?:property="og:description"|name="twitter:description")\s+content=")[^"]*/, `$1${SITE_DESCRIPTION}`);
-      return { html, tags: [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: META_CSP }, injectTo: 'head-prepend' }] };
+    },
+  }, {
+    name: 'production-content-security-policy',
+    apply: 'build',
+    transformIndexHtml() {
+      return [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: META_CSP }, injectTo: 'head-prepend' }];
     },
   }, {
     name: 'github-pages-public-assets',
