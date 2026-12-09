@@ -1,0 +1,68 @@
+name: Publish website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --experimental-strip-types --test scripts/intro-projection.test.mjs scripts/production-assets.test.mjs scripts/raster-assets.test.mjs
+      - run: node --experimental-strip-types --test scripts/mobile-flight.test.mjs scripts/frame-budget.test.mjs scripts/spine-length.test.mjs scripts/waypoint-motion.test.mjs scripts/route-rotation.test.mjs scripts/locomotion.test.mjs scripts/bounded-spine.test.mjs scripts/mobile-playback.test.mjs
+      - run: node --experimental-strip-types --test scripts/school-circle-flight.test.mjs
+      - run: npm run test:security
+      - run: npm run test:payments
+      - run: npm run test:static-security
+      - run: node --experimental-strip-types --test scripts/navigation.test.mjs
+      - run: node --experimental-strip-types --test scripts/official-events.test.mjs scripts/poster-central.test.mjs
+      - run: node --experimental-strip-types --test scripts/registration-context.test.mjs scripts/route-shells.test.mjs scripts/fire-resources.test.mjs scripts/summary-layout.test.mjs
+      - name: Check dragon paths
+        run: |
+          node --experimental-strip-types --test scripts/red-dragon-flight.test.mjs
+          node --test scripts/crimson-dragon.test.mjs
+          node --test scripts/crimson-motion.test.mjs
+          node --experimental-strip-types --test scripts/crimson-flight.test.mjs
+          node --experimental-strip-types --test scripts/about-flight.test.mjs
+          node --test scripts/supplied-dragon.test.mjs
+          node --experimental-strip-types --test scripts/rigged-dragon.test.mjs
+          node scripts/test_dragon_lead_in.mjs
+          node scripts/test_school_row_path.mjs
+          node scripts/test_transition_flight.mjs
+      - run: npm run lint
+      - run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+          SITE_BASE: ${{ vars.SITE_BASE }}
+      - name: Support direct links to React pages
+        run: cp dist/index.html dist/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
