@@ -1,3 +1,4 @@
+import { ownDragonMaterials } from './materialOwnership';
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -36,6 +37,7 @@ export class Dragon3D {
   ready = false;
   visible = false;
   private actor?: THREE.Object3D;
+  private ownedMaterials = new Set<THREE.Material>();
   private pose?: RyuPose;
   private points: P3[] = [];
   private width = 40;
@@ -51,7 +53,7 @@ export class Dragon3D {
   private disposed = false;
   private lastFrame = performance.now();
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  private environment: THREE.WebGLRenderTarget;
+  private environment?: THREE.WebGLRenderTarget;
   private contextLost = false;
   private renderedVisible = false;
   private motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -72,31 +74,40 @@ export class Dragon3D {
   constructor(canvas: HTMLCanvasElement, loadModel = true) {
     canvas.dataset.dragonState = 'loading';
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    canvas.addEventListener('webglcontextlost', this.onContextLost);
-    canvas.addEventListener('webglcontextrestored', this.onContextRestored);
-    this.motionQuery.addEventListener('change', this.onMotionChange);
-    this.renderer.setClearColor(0, 0);
-    this.renderer.toneMapping = THREE.NeutralToneMapping;
-    const pmrem = new THREE.PMREMGenerator(this.renderer), room = new RoomEnvironment();
-    this.environment = pmrem.fromScene(room, 0.04);
-    this.scene.environment = this.environment.texture;
-    this.scene.environmentIntensity = 0.4;
-    room.dispose(); pmrem.dispose();
-    this.scene.add(new THREE.HemisphereLight(0xfff5e8, 0x342428, 1));
-    const key = new THREE.DirectionalLight(0xfff3df, 2);
-    key.position.set(-0.5, 1, 2); this.scene.add(key);
-    const fill = new THREE.DirectionalLight(0xffffff, 0.7);
-    fill.position.set(1, -0.3, 1); this.scene.add(fill);
-    if (loadModel) void loadDragon().then(source => {
-      if (this.disposed) return;
-      this.actor = clone(source.scene);
-      this.actor.traverse(node => { if (node instanceof THREE.Mesh) node.frustumCulled = false; });
-      this.scene.add(this.actor);
-      this.pose = new RyuPose(this.actor, source.animations);
-      this.ready = true;
-      canvas.dataset.dragonState = 'ready';
-      canvas.dispatchEvent(new Event('dragonready'));
-    }).catch(() => { canvas.dataset.dragonState = 'failed'; canvas.dispatchEvent(new Event('dragonerror')); });
+    try {
+      canvas.addEventListener('webglcontextlost', this.onContextLost);
+      canvas.addEventListener('webglcontextrestored', this.onContextRestored);
+      this.motionQuery.addEventListener('change', this.onMotionChange);
+      this.renderer.setClearColor(0, 0);
+      this.renderer.toneMapping = THREE.NeutralToneMapping;
+      const pmrem = new THREE.PMREMGenerator(this.renderer), room = new RoomEnvironment();
+      try { this.environment = pmrem.fromScene(room, 0.04); }
+      finally { room.dispose(); pmrem.dispose(); }
+      this.scene.environment = this.environment.texture;
+      this.scene.environmentIntensity = 0.4;
+      this.scene.add(new THREE.HemisphereLight(0xfff5e8, 0x342428, 1));
+      const key = new THREE.DirectionalLight(0xfff3df, 2);
+      key.position.set(-0.5, 1, 2); this.scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.7);
+      fill.position.set(1, -0.3, 1); this.scene.add(fill);
+      if (loadModel) void loadDragon().then(source => {
+        if (this.disposed) return;
+        this.actor = clone(source.scene);
+        this.ownedMaterials = ownDragonMaterials(this.actor);
+        this.actor.traverse(node => { if (node instanceof THREE.Mesh) node.frustumCulled = false; });
+        this.scene.add(this.actor);
+        this.pose = new RyuPose(this.actor, source.animations);
+        this.ready = true;
+        canvas.dataset.dragonState = 'ready';
+        canvas.dispatchEvent(new Event('dragonready'));
+      }).catch(() => { canvas.dataset.dragonState = 'failed'; canvas.dispatchEvent(new Event('dragonerror')); });
+    } catch (error) {
+      canvas.removeEventListener('webglcontextlost', this.onContextLost);
+      canvas.removeEventListener('webglcontextrestored', this.onContextRestored);
+      this.motionQuery.removeEventListener('change', this.onMotionChange);
+      this.environment?.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();
+      throw error;
+    }
   }
   // Scrolling uses the current model proportions; the authored transition retains its existing spacing.
   lengthFor(width: number, scrolling = false) { return scrolling ? scrollBodyLength(width) : width * (RYU.neck - RYU.tail) / RYU.width * RYU.lengthScale; }
@@ -158,7 +169,13 @@ export class Dragon3D {
     this.lastFrame = now;
     if (this.actor) this.actor.visible = this.visible && this.points.length > 1;
     if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight, this.profileStart, this.travelSpeed);
-    this.renderer.render(this.scene, this.camera);
+    try { this.renderer.render(this.scene, this.camera); }
+    catch {
+      this.contextLost = true;
+      this.renderer.domElement.dataset.dragonState = 'failed';
+      this.renderer.domElement.dispatchEvent(new Event('dragonerror'));
+      return;
+    }
     this.renderedVisible = true;
   }
   release() {
@@ -170,8 +187,11 @@ export class Dragon3D {
       canvas.removeEventListener('webglcontextrestored', this.onContextRestored);
       this.motionQuery.removeEventListener('change', this.onMotionChange);
       this.actor?.traverse(node => { if (node instanceof THREE.SkinnedMesh) node.skeleton.dispose(); });
-      // Geometry, materials and source textures remain shared between routes.
-      this.environment.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();
+      for (const material of this.ownedMaterials) material.dispose();
+      this.ownedMaterials.clear();
+      this.scene.clear(); this.actor = undefined; this.pose = undefined; this.points = [];
+      // Geometry and decoded source textures remain shared; materials are route-owned.
+      this.environment?.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();
     }, 0);
   }
 }

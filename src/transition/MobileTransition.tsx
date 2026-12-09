@@ -1,3 +1,4 @@
+import { canvas2d } from '../utils/canvas';
 import { useEffect, useRef, type RefObject } from 'react';
 import { prepareMobileTransition, playbackFrame } from './mobilePlayback';
 import { Breath } from '../dragon/breath';
@@ -14,19 +15,37 @@ export default function MobileTransition({ phase, onClosed, onOpened, targetPage
   const state = useRef({ phase, start: performance.now(), done: false });
   useEffect(() => { state.current = { phase, start: performance.now(), done: false }; }, [phase]);
   useEffect(() => {
-    const cv = canvas.current!, fc = fireCanvas.current!, ctx = cv.getContext('2d')!;
+    const cv = canvas.current!, fc = fireCanvas.current!, ctx = canvas2d(cv);
+    if (!ctx || !canvas2d(fc)) {
+      if (state.current.phase === 'closing') callbacks.current.onClosed?.();
+      else if (state.current.phase === 'opening') callbacks.current.onOpened?.();
+      return;
+    }
     let width = 0, height = 0, raf = 0, last = performance.now(), disposed = false;
     let warmed = false;
     let playback: Awaited<ReturnType<typeof prepareMobileTransition>> | undefined;
-    void prepareMobileTransition().then(result => { if (!disposed) playback = result; }).catch(() => { root.current?.classList.add('no-gl'); });
+    let decoding = 0;
+    const prepare = () => {
+      const request = ++decoding;
+      void prepareMobileTransition().then(result => {
+        if (!disposed && request === decoding) { playback = result; warmed = false; }
+      }).catch(() => { if (!disposed && request === decoding) root.current?.classList.add('no-gl'); });
+    };
+    prepare();
+    let orientation = window.innerWidth > window.innerHeight;
     const resize = () => {
+      const next = window.innerWidth > window.innerHeight;
+      if (next !== orientation) {
+        orientation = next;
+        prepare();
+      }
       width = cv.clientWidth; height = cv.clientHeight;
       if (cv.width !== width) cv.width = width;
       if (cv.height !== height) cv.height = height;
       fc.width = Math.max(1, Math.round(width * 0.25)); fc.height = Math.max(1, Math.round(height * 0.25));
     };
     resize(); const observer = new ResizeObserver(resize); observer.observe(cv);
-    const fireContext = fc.getContext('2d')!, breath = new Breath();
+    const fireContext = canvas2d(fc)!, breath = new Breath();
     const frame = (now: number) => {
       const st = state.current, dt = Math.min(.05, (now - last) / 1000); last = now;
       // Wall time prevents a slow frame from stretching the crossing into a multi-second pause.

@@ -1,3 +1,4 @@
+import { canvas2d } from '../utils/canvas';
 import React, { useEffect, useRef } from 'react';
 
 interface Petal {
@@ -33,7 +34,7 @@ export const SakuraCanvas: React.FC<{ paused?: boolean }> = ({ paused = false })
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas2d(canvas);
     if (!ctx) return;
 
     let animationFrameId = 0;

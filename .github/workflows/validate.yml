@@ -11,6 +11,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --audit-level=low
+      - run: node --experimental-strip-types --test scripts/reliability.test.mjs scripts/campx-registration.test.mjs scripts/material-ownership.test.mjs
       - run: npm run lint
       - run: node --experimental-strip-types --test scripts/intro-projection.test.mjs scripts/production-assets.test.mjs scripts/raster-assets.test.mjs
       - run: node --experimental-strip-types --test scripts/mobile-flight.test.mjs scripts/frame-budget.test.mjs scripts/spine-length.test.mjs scripts/waypoint-motion.test.mjs scripts/route-rotation.test.mjs scripts/locomotion.test.mjs scripts/bounded-spine.test.mjs scripts/mobile-playback.test.mjs

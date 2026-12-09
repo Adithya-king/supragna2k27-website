@@ -1,3 +1,20 @@
+# SUPRAGNA 2K27 production reliability audit
+
+Current audit: **9 December 2026, Asia/Calcutta**, `Adithya-king/supragna2k27-website`.
+Baseline: `fa377af29fe282046939bfae3439682ff9d49cc6`. Implementation branch: `codex/production-reliability-audit`.
+
+See [the current detailed report](docs/audit/production-reliability-2026-12-09.md) for verified issues, source changes, measurements, browser coverage, registration checks, domain limitations and validation results.
+
+The original dragon, rendering settings, rig, paths, artwork and CampX registration remain unchanged. Registration is open via the supplied CampX destinations. The site does not maintain a registration/payment database or verify settlement.
+
+This repository deploys to GitHub Pages. The official `https://supragna.in/` is served by a separate Apache host. No DNS or hosting settings were changed. Successful repository publication must not be described as an official-domain deployment without confirming the host's deployment relationship.
+
+The material below is retained as **historical evidence**, including its old repository, PR statuses, test counts, domains, registration behavior and performance results. Those statements are not the current publication status or current implementation. In particular, old claims about pending PRs or local payment summaries are superseded by the current report. Publication/merge verification for this audit is reported with its actual PR and commit identifiers in the completion message.
+
+---
+
+## Historical audit (7 December 2026 and subsequent earlier follow-ups)
+
 # SUPRAGNA 2K27 production audit
 
 Updated 7 December 2026, Asia/Calcutta. Branch: `codex/production-audit-fixes`. Review: [PR #2](https://github.com/adithyasai1217/supragna2k27-website/pull/2).

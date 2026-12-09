@@ -1,3 +1,5 @@
+import ErrorBoundary from './components/ErrorBoundary';
+import { withDeadline, NAVIGATION_LIMITS, routeIdentity } from './site/navigationReliability';
 import PageMetadata from './site/PageMetadata';
 import { phoneTransition, prepareMobileTransition } from './transition/mobilePlayback';
 import FallbackTransition from './transition/FallbackTransition';
@@ -82,7 +84,7 @@ const pageList = [
 
 export default function App() {
   const PageTransition = phoneTransition() ? PhonePageTransition : DesktopPageTransition;
-  useCanonicalUrl("https://supragna2k27.in");
+  useCanonicalUrl();
   useEffect(() => {
     if (!phoneTransition()) return;
     const timer = setTimeout(() => { void import('./transition/MobileTransition').catch(() => {}); void prepareMobileTransition().catch(() => {}); }, 1200);
@@ -99,6 +101,7 @@ export default function App() {
       : "comingSoon";
 
   const [routeError, setRouteError] = useState(false);
+  const [fallbackTransition, setFallbackTransition] = useState(false);
 
   const [doorPhase, setDoorPhase] = useState<
     "idle" | "closing" | "waiting" | "opening"
@@ -120,72 +123,91 @@ export default function App() {
     setDoorPhase("idle");
   }, []);
 
+  const clearNavigation = useCallback(() => {
+    handingOff.current = false; nextRoute.current = null;
+    setDoorPhase('idle'); setDoorPLPercentageLoaded(0);
+  }, []);
+
+  // Back/Forward and redirects invalidate pending async work and remove its cover.
+  useLayoutEffect(() => {
+    if (handingOff.current && routeIdentity(location.pathname, location.search) === routeIdentity((nextRoute.current ?? '').split('?')[0], nextRoute.current?.includes('?') ? nextRoute.current.slice(nextRoute.current.indexOf('?')) : '')) return;
+    navigationRequest.current++;
+    clearNavigation(); setRouteError(false);
+  }, [location.key, location.pathname, location.search, clearNavigation]);
+
   const handleDoorsClosed = useCallback(async () => {
-    const target = nextRoute.current;
+    const target = nextRoute.current, request = navigationRequest.current;
     if (!target) return;
-    setDoorPhase("waiting");
+    setDoorPhase('waiting');
+    const decoration = phoneTransition() ? prepareMobileTransition()
+      : import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon());
     try {
       await Promise.all([
-        preloadRoute(target),
-        // Decode phone playback or load the desktop model before the visible exit flight.
-        phoneTransition() ? prepareMobileTransition().catch(() => {}) : import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {}),
+        withDeadline(preloadRoute(target), NAVIGATION_LIMITS.route),
+        withDeadline<unknown>(decoration, NAVIGATION_LIMITS.decoration).catch(() => {
+          if (request === navigationRequest.current) setFallbackTransition(true);
+        }),
       ]);
-      setDoorPhase("opening");
+      if (request !== navigationRequest.current || nextRoute.current !== target) return;
+      setDoorPLPercentageLoaded(100); setDoorPhase('opening');
     } catch {
-      setRouteError(true);
-      setDoorPhase("opening");
+      if (request !== navigationRequest.current) return;
+      setRouteError(true); clearNavigation();
     }
-    setDoorPLPercentageLoaded(100);
-  }, []);
+  }, [clearNavigation]);
 
   const handleDoorsOpened = useCallback(() => {
     const target = nextRoute.current;
-    if (target && !routeError) {
-      // Keep the cover until React Router has committed the destination page.
-      handingOff.current = true;
-      navigate(target, {state:{startAnimation:true}});
-      return;
-    }
-    setDoorPhase("idle");
-    nextRoute.current = null;
-    setDoorPLPercentageLoaded(0);
-  }, [navigate, routeError]);
+    if (!target || handingOff.current) return;
+    handingOff.current = true;
+    navigate(target, { state: { startAnimation: true } });
+  }, [navigate]);
+
+  // Normal transitions keep their authored timings. These guards only recover missing callbacks.
+  useEffect(() => {
+    if (doorPhase === 'idle') return;
+    const delay = doorPhase === 'closing' ? NAVIGATION_LIMITS.closing
+      : doorPhase === 'opening' ? NAVIGATION_LIMITS.opening : NAVIGATION_LIMITS.handoff;
+    const timer = window.setTimeout(() => {
+      if (handingOff.current) { setRouteError(true); clearNavigation(); return; }
+      setFallbackTransition(true);
+      if (doorPhase === 'closing') void handleDoorsClosed();
+      else if (doorPhase === 'opening') handleDoorsOpened();
+      else { navigationRequest.current++; setRouteError(true); clearNavigation(); }
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [doorPhase, handleDoorsClosed, handleDoorsOpened, clearNavigation]);
 
   const goToPage = (path: string, { transition = false }: { transition?: boolean } = {}) => {
-    const cleanPath = path.split("?")[0];
-    if (doorPhase !== "idle") return;
+    if (doorPhase !== 'idle') return;
+    const cleanPath = path.split('?')[0];
     const request = ++navigationRequest.current;
-    if (location.pathname === cleanPath) {
-      if (path.includes("?") && location.search !== path.slice(path.indexOf("?"))) {
-        navigate(path);
-      }
-      return;
-    }
-    setRouteError(false);
+    if (routeIdentity(location.pathname, location.search) === routeIdentity(cleanPath, path.includes('?') ? path.slice(path.indexOf('?')) : '')) return;
+    setRouteError(false); setFallbackTransition(false);
+    if (location.pathname.replace(/\/+$/, '') === cleanPath.replace(/\/+$/, '')) { navigate(path); return; }
     void preloadRoute(path).catch(() => {});
-    if (!transition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      void preloadRoute(path).then(() => {
+    if (!transition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      void withDeadline(preloadRoute(path), NAVIGATION_LIMITS.route).then(() => {
         if (request !== navigationRequest.current) return;
         startTransition(() => navigate(path, { state: { startAnimation: true } }));
         window.scrollTo(0, 0);
       }).catch(() => { if (request === navigationRequest.current) setRouteError(true); });
-    } else {
-      nextRoute.current = path;
-      setDoorPhase("closing");
-    }
+    } else { nextRoute.current = path; setDoorPhase('closing'); }
   };
+  const Transition = fallbackTransition ? FallbackTransition : PageTransition;
+  const recovery = <div className="route-error" role="alert">This page could not load. <button onClick={() => window.location.reload()}>Reload</button><a href={import.meta.env.BASE_URL}>Home</a></div>;
 
   return (
     <navContext.Provider value={{ goToPage, preloadPage: path => {void preloadRoute(path).catch(() => {})} }}>
-      {routeError && <div className="route-error" role="alert">This page could not load. <button onClick={() => window.location.reload()}>Reload</button><button onClick={() => {setRouteError(false); setDoorPhase("idle"); nextRoute.current = null; navigate("/")}}>Home</button></div>}
-      {doorPhase !== "idle" && <Suspense fallback={null}><PageTransition
+      {routeError && recovery}
+      {doorPhase !== "idle" && <ErrorBoundary resetKey={String(navigationRequest.current)} fallback={<FallbackTransition phase={doorPhase} onClosed={handleDoorsClosed} onOpened={handleDoorsOpened} />}><Suspense fallback={null}><Transition
         phase={doorPhase}
         onClosed={handleDoorsClosed}
         onOpened={handleDoorsOpened}
         percentageLoaded={doorPLPercentageLoaded}
         targetPageRef={nextRoute}
-      /></Suspense>}
-      <Suspense fallback={<PageMetadata><title>SUPRAGNA2K27</title><div className="page-loading" role="status">Loading…</div></PageMetadata>}>
+      /></Suspense></ErrorBoundary>}
+      <ErrorBoundary resetKey={location.key} fallback={recovery}><Suspense fallback={<PageMetadata><title>SUPRAGNA2K27</title><div className="page-loading" role="status">Loading…</div></PageMetadata>}>
       <h1 style={{ display: "none" }}>SUPRAGNA2K27</h1>
 
       {!isPreloading && currentPage === "home" && (
@@ -301,7 +323,7 @@ export default function App() {
       {!isPreloading && currentPage === "sponsors" && <Sponsors />}
       {!isPreloading && currentPage === "mediaPartners" && <MediaPatners />}
       <RouteReady route={location.pathname + location.search} onReady={revealDestination} />
-    </Suspense>
+    </Suspense></ErrorBoundary>
     </navContext.Provider>
   );
 }

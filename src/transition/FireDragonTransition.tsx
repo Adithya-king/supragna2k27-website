@@ -1,3 +1,4 @@
+import { canvas2d } from '../utils/canvas';
 import { useEffect, useRef, type RefObject } from 'react';
 import { Dragon3D } from '../dragon/dragon3d';
 import { Breath } from '../dragon/breath';
@@ -37,7 +38,12 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
 
   useEffect(() => {
     const fc = fireCv.current!, dc = dragonCv.current!;
-    const ctx = dc.getContext('2d')!;
+    const ctx = canvas2d(dc);
+    if (!ctx) {
+      if (state.current.phase === 'closing') cb.current.onClosed?.();
+      else if (state.current.phase === 'opening') cb.current.onOpened?.();
+      return;
+    }
     const d3 = Dragon3D.tryFor(glCv.current!);
     let vw = 0, vh = 0, dpr = 1, W = 66, body = 0;
     let flight: ReturnType<typeof transitionFlight> | null = null;

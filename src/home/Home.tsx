@@ -1,3 +1,4 @@
+import { SITE_URL } from '../site/siteConfig';
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import PageMetadata from '../site/PageMetadata';
 import { useRef, useState } from 'react';
@@ -59,8 +60,13 @@ export default function Home() {
           <meta itemProp="name" content="SUPRAGNA 2K27" />
           <meta itemProp="startDate" content="2027-02-19" />
           <meta itemProp="endDate" content="2027-02-20" />
-          <meta itemProp="location" content="Siddhartha Academy of Higher Education, Vijayawada" />
-          <meta itemProp="url" content="https://supragna2k27.in/" />
+          <span itemProp="location" itemScope itemType="https://schema.org/Place" hidden>
+            <meta itemProp="name" content="Siddhartha Academy of Higher Education" />
+            <meta itemProp="address" content="Kanuru, Vijayawada, Andhra Pradesh, India" />
+          </span>
+          <meta itemProp="eventAttendanceMode" content="https://schema.org/OfflineEventAttendanceMode" />
+          <meta itemProp="eventStatus" content="https://schema.org/EventScheduled" />
+          <meta itemProp="url" content={`${SITE_URL}/`} />
           <div className="sun h-hero-sun" aria-hidden="true" />
           <SakuraBranch className="h-branch" />
           <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />
@@ -70,7 +76,7 @@ export default function Home() {
               <img src="/images/japanese-v2/logo.webp"
                 srcSet={`${siteHref('/images/japanese-v2/logo-620.webp')} 620w, ${siteHref('/images/japanese-v2/logo.webp')} 1774w`}
                 sizes="(max-width: 760px) min(620px, calc(100vw - 40px)), (max-width: 1265px) 49vw, 620px"
-                width={1774} height={887} alt="SUPRAGNA 2K27" fetchPriority={intro && !entering ? 'low' : 'high'} />
+                width={1774} height={887} alt="SUPRAGNA 2K27" fetchPriority="high" />
             </h1>
             <div className="h-date">
               <span>19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</span>

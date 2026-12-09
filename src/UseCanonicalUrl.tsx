@@ -1,32 +1,12 @@
-// useCanonicalUrl.ts
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { canonicalUrl } from './site/siteConfig';
 
-const useCanonicalUrl = (baseUrl: string) => {
-  const location = useLocation();
+export default function useCanonicalUrl() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    const canonicalUrl = baseUrl + (location.pathname.replace(/\/+$/, '') || '/');
-
-    let canonicalLink: HTMLLinkElement | null = document.querySelector(
-      "link[rel='canonical']"
-    );
-
-    if (canonicalLink) {
-      canonicalLink.href = canonicalUrl;
-    } else {
-      canonicalLink = document.createElement("link");
-      canonicalLink.setAttribute("rel", "canonical");
-      canonicalLink.setAttribute("href", canonicalUrl);
-      document.head.appendChild(canonicalLink);
-    }
-
-    // Optional cleanup if you want to remove the link tag on unmount or route change:
-    return () => {
-      if (canonicalLink && canonicalLink.parentNode) {
-        canonicalLink.parentNode.removeChild(canonicalLink);
-      }
-    };
-  }, [location.pathname, baseUrl]);
-};
-
-export default useCanonicalUrl;
+    const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? document.createElement('link');
+    link.rel = 'canonical'; link.href = canonicalUrl(pathname);
+    if (!link.isConnected) document.head.appendChild(link);
+  }, [pathname]);
+}

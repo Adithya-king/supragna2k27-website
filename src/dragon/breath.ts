@@ -1,3 +1,4 @@
+import { canvas2d } from '../utils/canvas';
 import type { Mouth } from './draw';
 
 // Fire breath: inhale pulls smoke into the mouth while the throat glows, exhale is a fire jet, then smoke drifts.
@@ -6,7 +7,8 @@ type P = { x: number; y: number; vx: number; vy: number; age: number; life: numb
 function sprite(stops: [number, string][]) {
   const c = document.createElement('canvas');
   c.width = c.height = 64;
-  const g = c.getContext('2d')!;
+  const g = canvas2d(c);
+  if (!g) return null;
   const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   stops.forEach(([o, col]) => r.addColorStop(o, col));
   g.fillStyle = r;
@@ -14,7 +16,7 @@ function sprite(stops: [number, string][]) {
   return c;
 }
 
-let SPR: HTMLCanvasElement[] | null = null;
+let SPR: (HTMLCanvasElement | null)[] | null = null;
 const sprites = () => (SPR ??= [
   sprite([[0, 'rgba(255,255,235,1)'], [0.25, 'rgba(255,220,120,0.9)'], [0.6, 'rgba(255,120,20,0.35)'], [1, 'rgba(255,60,0,0)']]),
   sprite([[0, 'rgba(255,150,40,0.9)'], [0.4, 'rgba(230,60,10,0.5)'], [1, 'rgba(120,10,0,0)']]),
@@ -77,6 +79,7 @@ export class Breath {
 
   draw(ctx: CanvasRenderingContext2D, m: Mouth | null, W: number) {
     const [hot, warm, smoke] = sprites();
+    if (!hot || !warm || !smoke) return;
     ctx.save();
     for (const p of this.ps) {
       if (p.kind !== 2) continue;

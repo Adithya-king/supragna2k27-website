@@ -1,3 +1,4 @@
+import { canvas2d } from '../utils/canvas';
 import { useEffect, useRef, useState } from 'react';
 import type { Pt } from './draw';
 import { Dragon3D, loadDragon } from './dragon3d';
@@ -24,7 +25,8 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
 
   useEffect(() => {
     const cv = ref.current!;
-    const ctx = cv.getContext('2d')!;
+    const ctx = canvas2d(cv);
+    if (!ctx) { setFailed(true); return; }
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reduce = motion.matches;
     const PER = 24;

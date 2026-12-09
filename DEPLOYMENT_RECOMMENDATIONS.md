@@ -1,3 +1,5 @@
+> Historical investigation, 7 December 2026, for the former supragna2k27.in target. Do not apply it as the current domain configuration. The current official domain is supragna.in; see docs/audit/production-reliability-2026-12-09.md.
+
 # Domain and security-header actions requiring owner approval
 
 Read-only investigation: 7 December 2026. No DNS, domain, GitHub Pages setting or repository-variable changes were made.

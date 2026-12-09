@@ -1,31 +1,29 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-
-export const ROUTE_TITLES = {
-  '': 'SUPRAGNA 2K27 | 19 & 20 February 2027',
-  events: 'Events & Competitions', aboutus: 'About', register: 'Register', contact: 'Contact',
-  sponsors: 'Sponsors', mediaPartners: 'Media Partners', brochure: 'Brochure',
-  'school-of-engineering': 'School of Engineering', 'school-of-science': 'School of Science',
-  'school-of-management': 'School of Management', 'school-of-arts-and-commerce': 'School of Arts & Commerce',
-  'school-of-law': 'School of Law',
-};
+import { SITE_URL, SITE_DESCRIPTION, ROUTE_TITLES, canonicalUrl } from '../src/site/siteConfig.ts';
+export { ROUTE_TITLES };
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 export async function writeRouteShells(directory = 'dist') {
   const template = await readFile(`${directory}/index.html`, 'utf8');
   const assetBase = template.match(/<script[^>]*src="([^"]*)assets\//)?.[1] || '/';
-  const description = 'SUPRAGNA 2K27, 19 & 20 February 2027, Siddhartha Academy of Higher Education, Vijayawada. Six central events and competitions across five schools.';
-  for (const [route, label] of Object.entries(ROUTE_TITLES)) {
+  const shell = (route, label, notFound = false) => {
     const title = route ? `${label} | SUPRAGNA 2K27` : label;
-    const url = `https://supragna2k27.in/${route}`;
-    const preload = route ? '' : `<link rel="preload" as="image" href="${assetBase}images/intro/torii.webp" fetchpriority="high">`;
-    const head = `${preload}<title data-static-metadata>${escape(title)}</title><meta data-static-metadata name="description" content="${escape(description)}"><link rel="canonical" href="${url}">`;
-    const html = template.replace('</head>', `${head}</head>`)
+    const url = canonicalUrl(route);
+    const preload = route ? '' : `<link rel="preload" as="image" href="${assetBase}images/intro/torii.webp" fetchpriority="high"><link rel="preload" as="image" href="${assetBase}images/japanese-v2/logo.webp" imagesrcset="${assetBase}images/japanese-v2/logo-620.webp 620w, ${assetBase}images/japanese-v2/logo.webp 1774w" imagesizes="(max-width: 760px) min(620px, calc(100vw - 40px)), (max-width: 1265px) 49vw, 620px" fetchpriority="low">`;
+    const head = `${preload}<title data-static-metadata>${escape(title)}</title><meta data-static-metadata name="description" content="${escape(SITE_DESCRIPTION)}">${notFound ? '<meta data-static-metadata name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}`;
+    return template.replace('</head>', `${head}</head>`)
       .replace(/(<meta property="og:title" content=")[^"]*/, `$1${escape(title)}`)
       .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
       .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${escape(title)}`)
       .replace(/(<meta name="twitter:url" content=")[^"]*/, `$1${url}`);
+  };
+  for (const [route, label] of Object.entries(ROUTE_TITLES)) {
     const folder = route ? `${directory}/${route}` : directory;
     await mkdir(folder, { recursive: true });
-    await writeFile(`${folder}/index.html`, html);
+    await writeFile(`${folder}/index.html`, shell(route, label));
   }
+  await writeFile(`${directory}/404.html`, shell('404', 'Not found', true));
+  await writeFile(`${directory}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  const urls = Object.keys(ROUTE_TITLES).map(route => `  <url><loc>${canonicalUrl(route)}</loc></url>`).join('\n');
+  await writeFile(`${directory}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 }
 if (process.argv[1]?.endsWith('route-shells.mjs')) await writeRouteShells();

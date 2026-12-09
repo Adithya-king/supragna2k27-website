@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
+import { canonicalUrl } from '../src/site/siteConfig.ts';
 import {readdir,readFile,stat} from 'node:fs/promises';
 import { checkSecurity } from './security-check.mjs';
 await checkSecurity();
 async function walk(dir){let r=[];for(const e of await readdir(dir,{withFileTypes:true})){let p=dir+'/'+e.name;if(e.isDirectory())r.push(...await walk(p));else r.push(p)}return r}
 const files=await walk('dist');for(const file of files)assert((await stat(file)).size<25*1024*1024,`Pages limit: ${file}`);
-const html=await readFile('dist/index.html','utf8');assert(html.includes('supragna2k27'));assert(!/<script(?![^>]*src=)[^>]*>\s*[^<\s]/.test(html));
+const html=await readFile('dist/index.html','utf8');assert(html.includes('SUPRAGNA2K27'));assert(html.includes(`rel="canonical" href="${canonicalUrl('/')}"`),'Official root canonical missing');assert(!html.includes('supragna2k27.in'),'Outdated official website origin');assert(!/<script(?![^>]*src=)[^>]*>\s*[^<\s]/.test(html));
 assert(html.includes('http-equiv="Content-Security-Policy"'), 'Production HTML must enforce CSP on static hosts');
 const metaPolicy=(html.match(/<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*>/i)?.[0] ?? '').replace(/&#39;|&#x27;|&apos;/gi,"'");
 assert(metaPolicy.includes("style-src-elem 'self'"), 'Inline stylesheet blocks must be denied in production');

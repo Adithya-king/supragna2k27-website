@@ -49,7 +49,9 @@ const cache = new WeakMap<HTMLCanvasElement, Fire>();
 export function createFire(cv: HTMLCanvasElement): Fire | null {
   const hit = cache.get(cv);
   if (hit) return hit;
-  const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+  let gl: WebGLRenderingContext | null;
+  try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }); }
+  catch { return null; }
   if (!gl || gl.isContextLost()) return null;
   const sh = (type: number, src: string) => { const s = gl.createShader(type); if (!s) return null; gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; } return s; };
   const pr = gl.createProgram();
