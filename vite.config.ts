@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { SITE_URL, SITE_DESCRIPTION } from './src/site/siteConfig';
 import { META_CSP } from './src/security/policy';
 
 const pages = process.env.GITHUB_PAGES === 'true';
@@ -9,11 +10,15 @@ const base = process.env.SITE_BASE || (pages ? '/supragna2k27-website/' : '/');
 // https://vite.dev/config/
 export default defineConfig({
   base,
+  // One official origin supplies HTML metadata as well as React and generated route shells.
+  envPrefix: ['VITE_'],
+  define: { 'import.meta.env.VITE_SITE_URL': JSON.stringify(SITE_URL) },
   plugins: [react(), {
     name: 'production-content-security-policy',
-    apply: 'build',
-    transformIndexHtml() {
-      return [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: META_CSP }, injectTo: 'head-prepend' }];
+    transformIndexHtml(html) {
+      html = html.replaceAll('__OFFICIAL_SITE_URL__', SITE_URL)
+        .replace(/(<meta\s+(?:property="og:description"|name="twitter:description")\s+content=")[^"]*/, `$1${SITE_DESCRIPTION}`);
+      return { html, tags: [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: META_CSP }, injectTo: 'head-prepend' }] };
     },
   }, {
     name: 'github-pages-public-assets',
