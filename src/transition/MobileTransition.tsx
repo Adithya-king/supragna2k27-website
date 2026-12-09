@@ -1,5 +1,5 @@
 import { canvas2d } from '../utils/canvas';
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { prepareMobileTransition, playbackFrame } from './mobilePlayback';
 import { Breath } from '../dragon/breath';
 import './transition.css';
@@ -12,13 +12,22 @@ export default function MobileTransition({ phase, onClosed, onOpened, targetPage
 }) {
   const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), fireCanvas = useRef<HTMLCanvasElement>(null);
   const callbacks = useRef({ onClosed, onOpened }); callbacks.current = { onClosed, onOpened };
+  const [canvasUnavailable, setCanvasUnavailable] = useState(false);
   const state = useRef({ phase, start: performance.now(), done: false });
   useEffect(() => { state.current = { phase, start: performance.now(), done: false }; }, [phase]);
   useEffect(() => {
+    if (!canvasUnavailable || state.current.done) return;
+    const current = state.current;
+    if (current.phase !== phase || (phase !== 'closing' && phase !== 'opening')) return;
+    // Mark before notifying: callbacks can synchronously advance or unmount the transition.
+    current.done = true;
+    if (phase === 'closing') callbacks.current.onClosed?.();
+    else callbacks.current.onOpened?.();
+  }, [phase, canvasUnavailable]);
+  useEffect(() => {
     const cv = canvas.current!, fc = fireCanvas.current!, ctx = canvas2d(cv);
     if (!ctx || !canvas2d(fc)) {
-      if (state.current.phase === 'closing') callbacks.current.onClosed?.();
-      else if (state.current.phase === 'opening') callbacks.current.onOpened?.();
+      setCanvasUnavailable(true);
       return;
     }
     let width = 0, height = 0, raf = 0, last = performance.now(), disposed = false;
