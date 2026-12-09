@@ -53,7 +53,7 @@ export default function Registration() {
             Call the sponsorship team to discuss your package.
           </p>
           <div className="rg-actions">
-            <a className="btn rg-call" href={`tel:${SPONSOR_PHONE.tel}`}><FiPhone aria-hidden="true" /> Call {SPONSOR_PHONE.display}</a>
+            <a className="btn rg-call" href={`tel:${SPONSOR_PHONE.tel}`}><FiPhone aria-hidden="true" /> Call sponsorship team</a>
           </div>
         </div>
       </div>
