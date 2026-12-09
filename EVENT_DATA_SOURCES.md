@@ -57,3 +57,14 @@ eligibility and faculty contacts and adds these dates, times and venues:
 Team sizes and prize amounts are not specified in this update and remain
 "To be announced". The two dates listed for Bridge It and Seismic Table are both
 retained. Regression coverage checks the public CE export against all four rows.
+
+
+## EEE, ECE and EIE update - 9 December 2026
+
+- `SUPRAGNA 2027 Events & timing.pdf`: EEE dates, start times and Room 210 A/B venues, matched by event name (the timing sheet orders Mystery Quest before IOT). Existing earlier rules, awards and student contacts remain where not superseded.
+- `ECE-EVENTS LIST-SUPRAGNA 2027 09.12.2026.docx`: four official ECE events replace the earlier placeholder department list: Vidya Circuit, Brain Bid, Bit Blitz and Puzzle Pursuit. Includes dates, time ranges, venues, descriptions, eligibility, team sizes, rules and faculty/student contacts. GateQuest remains a central event with its supplied schedule and both faculty contacts added.
+- `EIE Department events 07.12.2026.pdf`: department eligibility, student contacts, time ranges and VL Dutt Block rooms; PitchCraft remains central with its supplied schedule/venue.
+
+Brain Bid source conflict: the team-size field permits 1-2 members while one rule says exactly two. The owner explicitly selected **1-2 members** on 9 December 2026; the website team field and rules follow that clarification. Puzzle Pursuit is labelled non-technical in the source schedule but described as a technical challenge; its source format is retained as Non-technical and its description is preserved.
+
+Student roll numbers and newly supplied email addresses are not added to public event cards. Published coordinator phone numbers are supplied event contacts. Unspecified EIE team limits remain To be announced. No dates, end times, fees or prizes were invented. The six central poster events remain in the same order; the document-backed catalogue now contains 34 records and Engineering has 27 competitions.

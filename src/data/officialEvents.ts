@@ -4,11 +4,11 @@ const TBA = 'To be announced';
 const SOURCES = {
   mba: 'SOM Events  2K27.docx',
   mca: 'LIST OF EVENTS FOR SUPRAGNA-MCA-27.pdf',
-  eee: 'SUPRAGNA_2027 EEE Dept Events .pdf',
+  eee: 'SUPRAGNA 2027 Events & timing.pdf',
   me: 'SUPRAGNA 2K27 EVENTS AND RULES FROM MECHANICAL.docx',
-  eie: 'EIE Depatment events 23.11.2026.docx',
+  eie: 'EIE Department events 07.12.2026.pdf',
   ce: 'LIST OF EVENTS FOR SUPRAGNA.pdf',
-  ece: 'ECE-CENTRAL-EVENT-SUPRAGNA-2027.docx',
+  ece: 'ECE-EVENTS LIST-SUPRAGNA 2027 09.12.2026.docx',
 };
 const faculty = (name: string, contact = '') => ({ name, contact, role: 'Faculty coordinator' });
 const student = (name: string, contact: string) => ({ name, contact, role: 'Student coordinator' });
@@ -88,40 +88,75 @@ export const OFFICIAL_DEPARTMENTS: Record<string, Partial<DepartmentItem> & { ev
     publishedContacts: [student('P. Mamatha Reddy', '9505974222'), student('T. Jawaharnadh', '9505558810')],
     events: [
       event(SOURCES.eee, 'eee-1', 'Circuit Warriors', 'Identify and correct errors in electrical circuits within the given time.', {
+        schedule: '19 February 2027, 11:00 AM', venue: 'Room 210 B',
         eligibility: 'EEE, ECE and EIE students', awards: 'First and second prizes',
         rules: ['The event may have two rounds.', 'Identify errors and suggest or implement solutions.', 'Mobile phones and external references are not allowed.', 'Follow the given time limit.'],
         coordinators: [faculty('Dr. S. Manmadharao'), faculty('Dr. J. Vimal Kumari'), student('Shiva Naga Lakshmi', '9493998408'), student('Bhargav Srinivas Reddy', '6303969123')],
       }),
       event(SOURCES.eee, 'eee-2', 'IOT Race to Innovation', 'Develop an IoT-based solution for a real-world problem using the available resources.', {
+        schedule: '20 February 2027, 11:00 AM', venue: 'Room 210 B',
         eligibility: 'All UG students', awards: 'First and second prizes',
         rules: ['The event has two rounds.', 'Develop a working prototype or simulation.', 'Internet use is allowed only for project development.', 'Complete the project within the given time.'],
         coordinators: [faculty('Sr. Ravindranadth Chowdary'), faculty('Dr. T. Naveen Kumar'), student('Sri Nadh Reddy', '9110704365'), student('G. Subbarao', '9014659725')],
       }),
       event(SOURCES.eee, 'eee-3', 'The Mystery Quest', 'Solve clues and riddles to reach the final treasure.', {
+        schedule: '19 February 2027, 2:00 PM', venue: 'Room 210 A',
         eligibility: 'All UG students', awards: 'First prize only',
         rules: ['Follow the clues in sequence.', 'Do not use mobile phones or the internet unless permitted.', 'Do not damage college property or disturb other events.', 'Misconduct leads to disqualification.', 'Return all clues and treasure to the organisers.'],
         coordinators: [faculty('Dr. B. Venkateswarao'), faculty('Sri. P. Venkatesh'), student('K. Karthikeya', '9652429955'), student('M. Rudranil', '6295829551')],
       }),
       event(SOURCES.eee, 'eee-4', 'Lens & Legends', 'Capture and edit a creative video showcasing the college campus and its activities.', {
+        schedule: '20 February 2027, 2:00 PM', venue: 'Room 210 A',
         category: 'Cultural', eligibility: 'All UG students', teamSize: 'Individual or teams of two', awards: 'First and second prizes',
         rules: ['Shoot and edit videos within the campus.', 'Video duration: 8-10 minutes.', 'Shooting and editing time: 60-90 minutes.', 'Pre-recorded footage and ready-made templates are not allowed.', 'Submit videos within the given time.'],
         coordinators: [faculty('Dr. G. Srinivasa Rao'), faculty('Dr. K. Dhananjaya Rao'), student('P. Ummarkhan', '9866049577'), student('K. Phanidra', '8179142379')],
       }),
     ],
   },
+  ece: {
+    events: [
+      event(SOURCES.ece, "ece-1", "Vidya Circuit", "An MCQ screening round tests basic electronics, components, circuit analysis and troubleshooting. Shortlisted participants advance to practical circuit design and debugging, identifying and correcting intentional faults within a fixed time.", {
+        schedule: "19 February 2027, 10:30 AM - 11:30 AM", venue: "ECE-329", eligibility: "ECE, EIE and EEE students", teamSize: "1-2 members", category: "Technical", format: "Technical",
+        rules: ["Complete Round 1 to qualify for Round 2.", "Each team may have 1-2 members. No extra time is provided.", "Hints are available only in Round 2; excessive dependency may affect evaluation.", "Mobile phones, smart devices and electronic gadgets are prohibited.", "Use only components and tools provided by organisers.", "Judges’ decisions are final and binding."],
+        coordinators: [faculty("Mr. G. Hema Kumar", "9985680669"), faculty("Dr. A. Ravi Raja", "9493149772"), student("Nikhila", "9963397122"), student("Akshaya", "9381516858"), student("Sri Mahitha", "9676885066")],
+      }),
+      event(SOURCES.ece, "ece-2", "Brain Bid", "A two-round technical quiz combines aptitude, technical knowledge and strategic point management. Round 1 has 15 written MCQs: 8 aptitude and 7 technical. Qualified teams enter a 15-question interactive round, starting with 250 points and gaining 50 for a correct answer or losing 50 for a wrong answer.", {
+        schedule: "19 February 2027, 11:30 AM - 12:30 PM", venue: "ECE-309A", eligibility: "Students from all branches", teamSize: "1-2 members", category: "Technical", format: "Technical",
+        rules: ["Teams may have 1-2 members; no team-composition changes are allowed after the event starts.", "Round 1: 15 written MCQs (8 aptitude and 7 technical); top teams qualify for Round 2.", "Round 2: 15 questions, 250 initial points, +50 correct and -50 wrong. Highest score wins.", "Mobile phones, smartwatches, electronic gadgets and external devices are prohibited; possession or use leads to immediate disqualification.", "Judges’ and coordinators’ decisions are final and binding."],
+        coordinators: [faculty("Dr. B. L. Sirisha", "8099081212"), faculty("Dr. B. Alekhya", "9542735073"), student("Tabassum", "9052098478"), student("Pranathi", "6300720767"), student("Spoorthi", "9494383024")],
+      }),
+      event(SOURCES.ece, "ece-3", "Bit Blitz", "Analyse Boolean expressions and combinational logic circuits, then complete truth tables accurately within a fixed time. Challenges cover number formats and conversions, combinational and sequential circuits, and truth tables. Correct solutions completed in the shortest time win.", {
+        schedule: "19 February 2027, 12:00 PM - 1:00 PM", venue: "ECE-309B", eligibility: "ECE, EIE and EEE students", teamSize: "1-2 members", category: "Technical", format: "Technical",
+        rules: ["Three rounds of logic-based problems involving Boolean expressions and AND, OR, NOT, NAND, NOR and XOR gates.", "Follow the announced time limit in every round.", "Calculators, mobile phones, notes and external help are prohibited.", "Only completely correct truth-table solutions are valid.", "Ties may be resolved by an additional question or timing review.", "Judges’ and organisers’ decisions are final and binding."],
+        coordinators: [faculty("Dr. S. Teena Mrudula", "8374961268"), faculty("Dr. Pratikhya Raut", "8249387167"), student("Ganesh", "7569476297"), student("Likitha", "9618977807"), student("Hepsiba", "9347321788")],
+      }),
+      event(SOURCES.ece, "ece-4", "Puzzle Pursuit", "Teams solve a sequence of classroom clues, logical puzzles and numerical problems in a fixed order. Each correct clue unlocks the next challenge, with increasing complexity. The team completing all clues correctly in the shortest time wins.", {
+        schedule: "19 February 2027, 2:00 PM - 3:00 PM", venue: "ECE-310", eligibility: "Everyone", teamSize: "2-3 members", category: "Technical", format: "Non-technical",
+        rules: ["Each team must have 2-3 members.", "All clues, hints and tasks are hidden or displayed within the classroom.", "Solve clues in the prescribed sequence and within the allotted time.", "Mobile phones, smartwatches and electronic gadgets are prohibited.", "Shortcuts and external help are not allowed.", "Coordinators’ and judges’ decisions are final and binding."],
+        coordinators: [faculty("Smt. K. Sneha", "9640028639"), faculty("Smt. B. K. L. Aruna", "9247868214"), student("Afreen", "8019364660"), student("Nandhini", "9110384861")],
+      }),
+    ],
+  },
   eie: {
     events: [
       event(SOURCES.eie, 'eie-1', 'CIRCUITRIX', 'Design, simulate and troubleshoot electronic circuits using simulation software. Demonstrate circuit design skills, analytical thinking and problem-solving through simulation-based tasks.', {
-        tagline: 'Circuit Design & Simulation - Think It. Design It. Solve It.', coordinators: [faculty('Mrs. Ch. Jaya Lakshmi', '7661004666')],
+        schedule: '19 February 2027, 3:00 PM - 4:30 PM', venue: 'EIE-429, VL Dutt Block',
+        eligibility: 'ECE, EIE and EEE students',
+        tagline: 'Circuit Design & Simulation - Think It. Design It. Solve It.', coordinators: [faculty('Mrs. Ch. Jaya Lakshmi', '7661004666'), student('K. Sai Krishna', '7893766462'), student('Ch. Harsha Vardhan', '9440197271')],
       }),
       event(SOURCES.eie, 'eie-2', 'REVERSE X', 'Explore the technology behind everyday gadgets and machines. Identify components, understand their functions and discover how products work through reverse engineering and analytical thinking.', {
-        tagline: 'Reverse Engineering - Think Backwards. Discover Forwards.', coordinators: [faculty('Dr. M. Kranthi', '8121242816')],
+        schedule: '20 February 2027, 10:00 AM - 11:00 AM', venue: 'EIE-450B, VL Dutt Block',
+        eligibility: 'All UG branches',
+        tagline: 'Reverse Engineering - Think Backwards. Discover Forwards.', coordinators: [faculty('Dr. M. Kranthi', '8121242816'), student('S. Kartheek Naga', '7032381600'), student('B. Durga Prasad', '9182097518')],
       }),
       event(SOURCES.eie, 'eie-3', 'TECH RUSH', 'A fast-paced technical competition featuring quizzes, visual identification, logical puzzles, brain teasers and rapid-fire questions across multiple engineering disciplines. Test your technical knowledge, speed and accuracy.', {
-        tagline: 'The Ultimate Technical Quiz - Think Fast. Answer Smart. Win Big.', coordinators: [faculty('Dr. S. Kalpana', '9550117226')],
+        schedule: '20 February 2027, 11:30 AM - 1:00 PM', venue: 'EIE-424 Seminar Hall, VL Dutt Block',
+        eligibility: 'All UG branches',
+        tagline: 'The Ultimate Technical Quiz - Think Fast. Answer Smart. Win Big.', coordinators: [faculty('Dr. S. Kalpana', '9550117226'), student('P. Amrutha Chowdary', '9490169405'), student('Shaik Akhil', '8919667466')],
       }),
       event(SOURCES.eie, 'eie-4', 'REEL ROULETTE', 'Turn randomly assigned themes, genres and surprise elements into an engaging original 60-second reel. Showcase creativity, storytelling and video-making skills.', {
-        category: 'Cultural', tagline: 'The 60-Second Reel Competition - Pick It. Shoot It. Reel It!', coordinators: [faculty('Dr. P. Sushma Chowdary', '8885521234')],
+        schedule: '19 February 2027, 2:00 PM - 3:00 PM', venue: 'EIE-424 Seminar Hall, VL Dutt Block',
+        category: 'Cultural', eligibility: 'All UG branches', tagline: 'The 60-Second Reel Competition - Pick It. Shoot It. Reel It!', coordinators: [faculty('Dr. P. Sushma Chowdary', '8885521234'), student('P. Sai Siva Ram', '7306454546'), student('Mahesh Babu', '8977243363')],
       }),
     ],
   },
@@ -162,10 +197,14 @@ export const OFFICIAL_DEPARTMENTS: Record<string, Partial<DepartmentItem> & { ev
 };
 
 export const OFFICIAL_CENTRAL_EVENTS: Record<string, CompetitionEvent> = {
+  pitchcraft: event(SOURCES.eie, 'pitchcraft', 'PitchCraft', 'Founders pitch a startup idea to a panel and defend the numbers.', {
+    category: 'Management', tagline: 'Pitch the panel', schedule: '19 February 2027, 11:30 AM - 1:30 PM', venue: 'EIE-433, VL Dutt Block',
+  }),
   gatequest: event(SOURCES.ece, 'gatequest', 'GateQuest', 'Teams are locked in a room and solve puzzles to find the final key and unlock the door. The first team to solve all puzzles and unlock the room within the given time wins.', {
+        schedule: '19 February 2027, 11:00 AM - 12:30 PM', venue: 'ECE-324',
     tagline: 'Think Fast - Solve Smart - Unlock the Future', eligibility: 'ECE, EIE and EEE students', teamSize: '2-3 members',
     rules: ['Solve Boolean algebra, logic-gate puzzles, digital circuit design problems and truth-table challenges.', 'Each correct answer unlocks a clue leading to the next puzzle.', 'Use all clues to progress towards the final key.', 'Skipping a puzzle incurs a time penalty that affects the final time.', 'External devices, including mobile phones and calculators, are strictly prohibited.', 'Do not damage items in the room.'],
-    coordinators: [student('Nirajan Kumar', '9063950454'), student('Daya Kiran', '8328470699')],
+    coordinators: [faculty('Dr. T. Venkata Sainath Gupta', '8149215112'), faculty('Dr. R. V. H. Prasad', '8142234445'), student('Nirajan Kumar', '9063950454'), student('Daya Kiran', '8328470699')],
   }),
   'robo-war': event(SOURCES.me, 'robo-war', 'Robo War', 'Design a manually controlled robot capable of fighting and knocking out the opponent robot in a two-minute combat round.', {
     category: 'Robotics / Combat', tagline: 'Design, control and compete', teamSize: 'Up to 5 members; mixed-college teams permitted',
