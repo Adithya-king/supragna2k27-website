@@ -39,3 +39,21 @@ weighing method with organisers before building. This needs organiser review.
 
 Regression coverage: `scripts/official-events.test.mjs` checks all 29 entries,
 the seven-source coverage, rule limits, eligibility and valid contact digits.
+
+
+## Civil Engineering schedule update - 9 December 2026
+
+The subsequently supplied `LIST OF EVENTS FOR SUPRAGNA.pdf` supersedes the earlier
+Civil Engineering sheet for its four events. It confirms the existing themes,
+eligibility and faculty contacts and adds these dates, times and venues:
+
+| Event | Date and time | Venue |
+| --- | --- | --- |
+| Bridge It | 19 February 2027, 11:30 AM; 20 February 2027, 2:00 PM | Transportation Lab |
+| Seismic Table | 19 February 2027, 2:30 PM; 20 February 2027, 2:30 PM | Strength of Materials Lab |
+| Auto CAD | 20 February 2027, 11:30 AM | CE-105 |
+| Civil Quest | 20 February 2027, 9:30 AM | CE-217 |
+
+Team sizes and prize amounts are not specified in this update and remain
+"To be announced". The two dates listed for Bridge It and Seismic Table are both
+retained. Regression coverage checks the public CE export against all four rows.

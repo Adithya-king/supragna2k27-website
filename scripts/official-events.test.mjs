@@ -27,8 +27,10 @@ test('all seven supplied documents are represented with complete event lists', (
   assert.equal(new Set(events.map(e=>e.sourceDocument)).size,7);
   assert.equal(new Set(events.map(e=>e.id)).size,29);
   for(const e of events){
-    assert.equal(e.schedule,'To be announced');
-    assert.equal(e.venue,'To be announced');
+    if (!e.id.startsWith('ce-')) {
+      assert.equal(e.schedule,'To be announced');
+      assert.equal(e.venue,'To be announced');
+    }
     assert.equal(e.prizePool,'To be announced');
     for(const c of e.coordinators) assert(!c.contact || /^[6-9]\d{9}$/.test(c.contact),`${e.id}: malformed coordinator phone`);
   }
@@ -68,4 +70,20 @@ test('the actual public school and central exports use the supplied lists', () =
   assert.equal(CENTRAL_EVENTS.length,7);
   assert.equal(CENTRAL_EVENTS.find(e=>e.id==='gatequest').eligibility,central.gatequest.eligibility);
   assert.deepEqual(CENTRAL_EVENTS.find(e=>e.id==='robo-war').rules,central['robo-war'].rules);
+});
+
+
+test('Civil Engineering publishes the updated PDF schedules, venues and eligibility', () => {
+  const expected = [
+    ['ce-1', '19 February 2027, 11:30 AM & 20 February 2027, 2:00 PM', 'Transportation Lab', 'Students from all branches'],
+    ['ce-2', '19 February 2027, 2:30 PM & 20 February 2027, 2:30 PM', 'Strength of Materials Lab', 'Students from all branches'],
+    ['ce-3', '20 February 2027, 11:30 AM', 'CE-105', 'Civil, Mechanical and Electrical students'],
+    ['ce-4', '20 February 2027, 9:30 AM', 'CE-217', 'Civil Engineering students'],
+  ];
+  const actual = engineeringDepartmentsData.find(d => d.id === 'ce').events;
+  assert.deepEqual(actual.map(e => [e.id, e.schedule, e.venue, e.eligibility]), expected);
+  for (const e of actual) {
+    assert.equal(e.sourceDocument, 'LIST OF EVENTS FOR SUPRAGNA.pdf');
+    assert.equal(e.teamSize, 'To be announced');
+  }
 });
