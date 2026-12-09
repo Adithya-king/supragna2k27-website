@@ -1,0 +1,24 @@
+[
+  {
+    "pass": "one-day",
+    "decoded": [
+      "https://vrsec.campx.in/sahe/events/public/register/b-HCbDtPbE"
+    ],
+    "matchesApprovedDestination": true,
+    "file": "src/pages/registration/campx-one-day.jpg",
+    "sha256": "c85de71ca44b311c01ef26a387921c1bc76f0f0338a52758cc3c2f6f9e0b6f12",
+    "decoder": "ZXing-C++",
+    "verifiedOn": "2026-12-09"
+  },
+  {
+    "pass": "two-days",
+    "decoded": [
+      "https://vrsec.campx.in/sahe/events/public/register/c-xjQ0g6TR"
+    ],
+    "matchesApprovedDestination": true,
+    "file": "src/pages/registration/campx-two-days.jpg",
+    "sha256": "d9e0b6dff74b5bd70702700d695c4a9b7a7cdccc40a68640f9633d81d1d16130",
+    "decoder": "ZXing-C++",
+    "verifiedOn": "2026-12-09"
+  }
+]

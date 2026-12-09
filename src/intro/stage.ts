@@ -1,3 +1,4 @@
+import { canvas2d } from '../utils/canvas.ts';
 /** Screen projection of the original flat Three.js intro layers. No dragon is drawn here. */
 export function introLayout(width: number, height: number, time: number, out: number, reduced = false) {
   const ease = 1 - (1 - (reduced ? 1 : Math.min(1, time / 1.8))) ** 3;
@@ -15,7 +16,7 @@ export function introLayout(width: number, height: number, time: number, out: nu
 function texture(stops: [number, string][]) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 512;
-  const context = canvas.getContext('2d');
+  const context = canvas2d(canvas);
   if (!context) return null;
   const gradient = context.createRadialGradient(205, 190, 20, 256, 256, 256);
   stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
@@ -26,7 +27,7 @@ function texture(stops: [number, string][]) {
 /** The original perspective compensation cancels depth for every flat, unrotated layer.
  * Drawing that exact screen projection avoids importing/compiling Three.js before entry. */
 export function createIntroStage(canvas: HTMLCanvasElement, requestDraw: () => void) {
-  const context = canvas.getContext('2d', { alpha: true });
+  const context = canvas2d(canvas, { alpha: true });
   const sun = texture([[0, '#e2392f'], [0.45, '#b3121f'], [1, '#6d0b12']]);
   const glow = texture([[0, 'rgba(194,22,31,0.55)'], [0.5, 'rgba(194,22,31,0.18)'], [1, 'rgba(194,22,31,0)']]);
   if (!context || !sun || !glow) return null;

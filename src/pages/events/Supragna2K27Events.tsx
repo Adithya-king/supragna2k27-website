@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../site/siteConfig';
 import PageMetadata from '../../site/PageMetadata';
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
@@ -264,13 +265,13 @@ const Supragna2K27Events: React.FC = () => {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://supragna2k27.in/",
+        item: `${SITE_URL}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Events",
-        item: "https://supragna2k27.in/events",
+        item: `${SITE_URL}/events/`,
       },
       ...(selectedSchool
         ? [
@@ -278,7 +279,7 @@ const Supragna2K27Events: React.FC = () => {
               "@type": "ListItem",
               position: 3,
               name: selectedSchool.name,
-              item: `https://supragna2k27.in/events#${selectedSchool.id}`,
+              item: `${SITE_URL}/events/#${selectedSchool.id}`,
             },
           ]
         : []),
@@ -288,7 +289,7 @@ const Supragna2K27Events: React.FC = () => {
               "@type": "ListItem",
               position: 4,
               name: selectedDept.name,
-              item: `https://supragna2k27.in/events#${selectedDept.id}`,
+              item: `${SITE_URL}/events/#${selectedDept.id}`,
             },
           ]
         : []),
@@ -362,7 +363,7 @@ const Supragna2K27Events: React.FC = () => {
           name="description"
           content="Explore the premier schools and departments at SUPRAGNA2K27 national festival: Engineering, Science, Management, Commerce, and Law."
         />
-        <link rel="canonical" href="https://supragna2k27.in/events" />
+        <link rel="canonical" href={`${SITE_URL}/events/`} />
       </PageMetadata>
 
       <BreadCrumb data={breadcrumbJsonLd} />

@@ -1,0 +1,342 @@
+{
+  "baseline": "fa377af29fe282046939bfae3439682ff9d49cc6",
+  "emulationOnly": true,
+  "before": [
+    {
+      "version": "before",
+      "profile": "desktop",
+      "cache": "cold",
+      "entry": {
+        "at": 2316.2999999998137,
+        "logoReady": true
+      },
+      "poseMs": 2337.2999999998137,
+      "logo": [
+        {
+          "name": "http://127.0.0.1:5184/supragna2k27-website/images/japanese-v2/logo-620.webp",
+          "start": 127.3999999994412,
+          "end": 131.3999999994412,
+          "bytes": 275604
+        }
+      ],
+      "logoReadyAtPose": true,
+      "model": [
+        {
+          "name": "http://127.0.0.1:5184/supragna2k27-website/models/red-chinese-dragon.glb?v=compact-7",
+          "start": 2374.399999999441,
+          "end": 2397.5999999996275,
+          "bytes": 4690872
+        }
+      ],
+      "transfer": 6321113,
+      "longTaskTotal": 675,
+      "maxLongTask": 362,
+      "navigationMs": 3073
+    },
+    {
+      "version": "before",
+      "profile": "desktop",
+      "cache": "warm",
+      "entry": {
+        "at": 2261.399999999441,
+        "logoReady": true
+      },
+      "poseMs": 1953.7999999998137,
+      "logo": [
+        {
+          "name": "http://127.0.0.1:5184/supragna2k27-website/images/japanese-v2/logo-620.webp",
+          "start": 142.09999999962747,
+          "end": 142.09999999962747,
+          "bytes": 0
+        }
+      ],
+      "logoReadyAtPose": true,
+      "model": [
+        {
+          "name": "http://127.0.0.1:5184/supragna2k27-website/models/red-chinese-dragon.glb?v=compact-7",
+          "start": 2295,
+          "end": 2313.2999999998137,
+          "bytes": 0
+        }
+      ],
+      "transfer": 0,
+      "longTaskTotal": 176,
+      "maxLongTask": 122,
+      "navigationMs": 2586
+    },
+    {
+      "version": "before",
+      "profile": "mobile-slow",
+      "cache": "cold",
+      "entry": {
+        "at": 6304.9000000003725,
+        "logoReady": false
+      },
+      "poseMs": 47796,
+      "logo": [
+        {
+          "name": "http://127.0.0.1:5184/supragna2k27-website/images/japanese-v2/logo.webp",
+          "start": 3943.5,
+          "end": 11830.799999999814,
+          "bytes": 562460
+        }
+      ],
+      "logoReadyAtPose": true,
+      "model": [
+        {
+          "name": "http://127.0.0.1:5184/supragna2k27-website/models/red-chinese-dragon.glb?v=compact-7",
+          "start": 15982.900000000373,
+          "end": 53360.90000000037,
+          "bytes": 4690872
+        }
+      ],
+      "transfer": 10436741,
+      "longTaskTotal": 1532,
+      "maxLongTask": 451,
+      "navigationMs": 2850
+    },
+    {
+      "version": "before",
+      "profile": "mobile-slow",
+      "cache": "warm",
+      "entry": {
+        "at": 2420.2999999998137,
+        "logoReady": true
+      },
+      "poseMs": 3126.7999999998137,
+      "logo": [
+        {
+          "name": "http://127.0.0.1:5184/supragna2k27-website/images/japanese-v2/logo.webp",
+          "start": 244.3999999994412,
+          "end": 244.3999999994412,
+          "bytes": 0
+        }
+      ],
+      "logoReadyAtPose": true,
+      "model": [
+        {
+          "name": "http://127.0.0.1:5184/supragna2k27-website/models/red-chinese-dragon.glb?v=compact-7",
+          "start": 3367.5,
+          "end": 3461.2000000001863,
+          "bytes": 0
+        }
+      ],
+      "transfer": 0,
+      "longTaskTotal": 946,
+      "maxLongTask": 454,
+      "navigationMs": 2763
+    }
+  ],
+  "final": [
+    {
+      "version": "final",
+      "profile": "desktop",
+      "cache": "cold",
+      "entry": {
+        "at": 2269.60000000149,
+        "logoReady": true
+      },
+      "poseMs": 2334.199999999255,
+      "logo": [
+        {
+          "name": "http://127.0.0.1:5185/supragna2k27-website/images/japanese-v2/logo-620.webp",
+          "start": 13.400000000372529,
+          "end": 27.40000000037253,
+          "bytes": 275604
+        }
+      ],
+      "logoReadyAtPose": true,
+      "model": [
+        {
+          "name": "http://127.0.0.1:5185/supragna2k27-website/models/red-chinese-dragon.glb?v=compact-7",
+          "start": 2331.4000000003725,
+          "end": 2378.800000000745,
+          "bytes": 4690872
+        }
+      ],
+      "transfer": 6324195,
+      "longTaskTotal": 685,
+      "maxLongTask": 354,
+      "navigationMs": 3014
+    },
+    {
+      "version": "final",
+      "profile": "desktop",
+      "cache": "warm",
+      "entry": {
+        "at": 2275.5,
+        "logoReady": true
+      },
+      "poseMs": 1943.9000000003725,
+      "logo": [
+        {
+          "name": "http://127.0.0.1:5185/supragna2k27-website/images/japanese-v2/logo-620.webp",
+          "start": 120.90000000037253,
+          "end": 120.90000000037253,
+          "bytes": 0
+        }
+      ],
+      "logoReadyAtPose": true,
+      "model": [
+        {
+          "name": "http://127.0.0.1:5185/supragna2k27-website/models/red-chinese-dragon.glb?v=compact-7",
+          "start": 2309.800000000745,
+          "end": 2329.0999999996275,
+          "bytes": 0
+        }
+      ],
+      "transfer": 0,
+      "longTaskTotal": 167,
+      "maxLongTask": 116,
+      "navigationMs": 2579
+    },
+    {
+      "version": "final",
+      "profile": "mobile-slow",
+      "cache": "cold",
+      "entry": {
+        "at": 8083.5,
+        "logoReady": true
+      },
+      "poseMs": 46617.90000000037,
+      "logo": [
+        {
+          "name": "http://127.0.0.1:5185/supragna2k27-website/images/japanese-v2/logo.webp",
+          "start": 225.59999999962747,
+          "end": 6688.699999999255,
+          "bytes": 562460
+        }
+      ],
+      "logoReadyAtPose": true,
+      "model": [
+        {
+          "name": "http://127.0.0.1:5185/supragna2k27-website/models/red-chinese-dragon.glb?v=compact-7",
+          "start": 16652.900000000373,
+          "end": 53961.5,
+          "bytes": 4690872
+        }
+      ],
+      "transfer": 10440089,
+      "longTaskTotal": 1447,
+      "maxLongTask": 432,
+      "navigationMs": 2812
+    },
+    {
+      "version": "final",
+      "profile": "mobile-slow",
+      "cache": "warm",
+      "entry": {
+        "at": 3271.0999999996275,
+        "logoReady": true
+      },
+      "poseMs": 2310.2000000011176,
+      "logo": [
+        {
+          "name": "http://127.0.0.1:5185/supragna2k27-website/images/japanese-v2/logo.webp",
+          "start": 222.80000000074506,
+          "end": 222.80000000074506,
+          "bytes": 0
+        }
+      ],
+      "logoReadyAtPose": true,
+      "model": [
+        {
+          "name": "http://127.0.0.1:5185/supragna2k27-website/models/red-chinese-dragon.glb?v=compact-7",
+          "start": 3555.300000000745,
+          "end": 3648.800000000745,
+          "bytes": 0
+        }
+      ],
+      "transfer": 5700,
+      "longTaskTotal": 793,
+      "maxLongTask": 421,
+      "navigationMs": 2740
+    }
+  ],
+  "lighthouse": {
+    "mobile": {
+      "before": {
+        "performance": 92,
+        "LCPms": 756.7123999999999,
+        "TBTms": 326.64380000000006,
+        "CLS": 0,
+        "categories": {
+          "performance": 92,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        }
+      },
+      "final": {
+        "performance": 89,
+        "LCPms": 756.2292,
+        "TBTms": 395.8853999999999,
+        "CLS": 0,
+        "categories": {
+          "performance": 89,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        }
+      }
+    },
+    "desktop": {
+      "before": {
+        "performance": 99,
+        "LCPms": 948.2811999999999,
+        "TBTms": 0,
+        "CLS": 0.0001493039138429209,
+        "categories": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        }
+      },
+      "final": {
+        "performance": 99,
+        "LCPms": 1029.5768,
+        "TBTms": 0,
+        "CLS": 0.0001493039138429209,
+        "categories": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        }
+      }
+    }
+  },
+  "logo": {
+    "before": {
+      "version": "before",
+      "intro": 4495.699999999255,
+      "logoReady": 13592.5,
+      "images": [
+        {
+          "url": "http://127.0.0.1:5184/supragna2k27-website/images/japanese-v2/logo.webp",
+          "start": 3917.699999999255,
+          "end": 13582.5,
+          "bytes": 562460
+        }
+      ]
+    },
+    "final": {
+      "version": "preload-low",
+      "intro": 6346.9000000003725,
+      "logoReady": 6725.9000000003725,
+      "images": [
+        {
+          "url": "http://127.0.0.1:5185/supragna2k27-website/images/japanese-v2/logo.webp",
+          "start": 214.1000000005588,
+          "end": 6598.700000000186,
+          "bytes": 562460
+        }
+      ]
+    }
+  }
+}

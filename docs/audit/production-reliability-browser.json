@@ -1,0 +1,173 @@
+{
+  "layoutVisits": 384,
+  "engines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "viewports": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "layoutBlockedModels": true,
+  "runtime": [
+    {
+      "engine": "chromium",
+      "version": "158.0.8127.108",
+      "rotations": [
+        {
+          "width": 844,
+          "height": 390
+        },
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "reducedMotion": true,
+      "contextLossRestored": true,
+      "repeatedTransitions": 6,
+      "scrollSeconds": 10,
+      "heapAfterGC": [
+        7714764,
+        10410640
+      ],
+      "canvases": 2,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "rotations": [
+        {
+          "width": 844,
+          "height": 390
+        },
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "reducedMotion": true,
+      "contextLossRestored": false,
+      "repeatedTransitions": 6,
+      "scrollSeconds": 10,
+      "heapAfterGC": [],
+      "canvases": 2,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "rotations": [
+        {
+          "width": 844,
+          "height": 390
+        },
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "reducedMotion": true,
+      "contextLossRestored": false,
+      "repeatedTransitions": 6,
+      "scrollSeconds": 10,
+      "heapAfterGC": [],
+      "canvases": 2,
+      "errors": []
+    }
+  ],
+  "failureRecovery": [
+    {
+      "scenario": "stalled-model",
+      "navigationMs": 4339
+    },
+    {
+      "scenario": "stalled-model",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/aboutus"
+    },
+    {
+      "scenario": "failed-transition-chunk",
+      "navigationMs": 541
+    },
+    {
+      "scenario": "failed-transition-chunk",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/aboutus"
+    },
+    {
+      "scenario": "no-canvas2d",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/contact"
+    },
+    {
+      "scenario": "no-webgl",
+      "navigationMs": 2734
+    },
+    {
+      "scenario": "no-webgl",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/aboutus"
+    },
+    {
+      "scenario": "failed-image-decode",
+      "navigationMs": 999
+    },
+    {
+      "scenario": "failed-image-decode",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/aboutus"
+    },
+    {
+      "scenario": "stopped-transition-frames",
+      "navigationMs": 3539
+    },
+    {
+      "scenario": "stopped-transition-frames",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/aboutus"
+    },
+    {
+      "scenario": "back-during-transition",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/contact/"
+    },
+    {
+      "scenario": "failed-route-chunk",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/contact/"
+    },
+    {
+      "scenario": "rapid-navigation",
+      "passed": true,
+      "url": "http://127.0.0.1:5185/supragna2k27-website/aboutus"
+    },
+    {
+      "scenario": "direct-lazy-failure",
+      "passed": true
+    }
+  ],
+  "physicalDevices": false,
+  "finalSmoke": [
+    {
+      "base": "http://127.0.0.1:5187",
+      "visits": 32,
+      "errors": [],
+      "failedAssetResponses": []
+    },
+    {
+      "base": "http://127.0.0.1:5185/supragna2k27-website",
+      "visits": 32,
+      "errors": [],
+      "failedAssetResponses": []
+    }
+  ]
+}

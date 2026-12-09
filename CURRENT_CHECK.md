@@ -1,3 +1,5 @@
+> Historical verification snapshot from 8 December 2026. Its closed-registration statement is superseded by the current CampX integration and the 9 December production reliability audit.
+
 # Current website verification - 8 December 2026
 
 Scope: current GitHub Pages site and its matching production build. The owner authorized fixing errors and automatic publication of tested changes.

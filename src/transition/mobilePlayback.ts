@@ -1,3 +1,5 @@
+import { withDeadline } from '../site/navigationReliability';
+import { canvas2d } from '../utils/canvas';
 import portrait from '../../public/images/transition/portrait.json';
 import landscape from '../../public/images/transition/landscape.json';
 
@@ -9,10 +11,10 @@ export function prepareMobileTransition() {
     const image = new Image(), fireImage = new Image();
     image.src = `${import.meta.env.BASE_URL}images/transition/${name}.webp`;
     fireImage.src = `${import.meta.env.BASE_URL}images/transition/${name}-fire.webp`;
-    cache.set(name, Promise.all([image.decode(), fireImage.decode()]).then(() => {
+    cache.set(name, withDeadline(Promise.all([image.decode(), fireImage.decode()]), 10000).then(() => {
       // Force first-use raster work during idle preloading, before the visible flight.
       const warm = document.createElement('canvas'); warm.width = warm.height = 2;
-      const context = warm.getContext('2d');
+      const context = canvas2d(warm);
       context?.drawImage(image, 0, 0, 2, 2);
       context?.getImageData(0, 0, 1, 1);
       context?.drawImage(fireImage, 0, 0, 2, 2);

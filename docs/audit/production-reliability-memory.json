@@ -1,0 +1,47 @@
+{
+  "beforeMaterialOwnershipFix": [
+    {
+      "transitions": 6,
+      "heap": 10124172,
+      "canvases": 2
+    },
+    {
+      "transitions": 12,
+      "heap": 11340008,
+      "canvases": 2
+    },
+    {
+      "transitions": 18,
+      "heap": 12599388,
+      "canvases": 2
+    }
+  ],
+  "after": [
+    {
+      "transitions": 6,
+      "heap": 9216264,
+      "canvases": 2
+    },
+    {
+      "transitions": 12,
+      "heap": 9476028,
+      "canvases": 2
+    },
+    {
+      "transitions": 18,
+      "heap": 9759072,
+      "canvases": 2
+    },
+    {
+      "transitions": 24,
+      "heap": 9796896,
+      "canvases": 2
+    }
+  ],
+  "visual": {
+    "samePosePixelIdentical": true,
+    "differenceBounds": null
+  },
+  "rootCause": "Cached GLTF parser -> shared material dispose listeners -> disposed WebGLRenderer closure -> detached canvas",
+  "limits": "JavaScript heap after forced GC; not a direct GPU-memory measurement or physical-device soak test."
+}
