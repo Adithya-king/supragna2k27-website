@@ -278,7 +278,7 @@ export const managementDepartmentsData: DepartmentItem[] = ([
   },
 ] satisfies DepartmentItem[]).map(applyOfficialDepartment);
 
-export const artsCommerceDepartmentsData: DepartmentItem[] = [
+export const artsCommerceDepartmentsData: DepartmentItem[] = ([
   {
     id: 'arts-commerce-dept',
     name: 'Arts & Commerce',
@@ -408,7 +408,7 @@ export const artsCommerceDepartmentsData: DepartmentItem[] = [
       },
     ],
   },
-];
+] satisfies DepartmentItem[]).map(applyOfficialDepartment);
 
 export const lawDepartmentsData: DepartmentItem[] = [
   {
