@@ -3,6 +3,8 @@ import type { CompetitionEvent, DepartmentItem } from './engineeringDepartments'
 const TBA = 'To be announced';
 const SOURCES = {
   mba: 'SOM Events  2K27.docx',
+  arts: 'LIST OF EVENTS FOR SUPRAGNA (1).docx',
+  cse: 'SUPRAGNA-2K27-CSE-Events-Table-Format.docx',
   mca: 'LIST OF EVENTS FOR SUPRAGNA-MCA-27.pdf',
   eee: 'SUPRAGNA 2027 Events & timing.pdf',
   me: 'SUPRAGNA 2K27 EVENTS AND RULES FROM MECHANICAL.docx',
@@ -19,29 +21,90 @@ const event = (sourceDocument: string, id: string, name: string, about: string, 
 
 /** Supplied document facts, with the organiser's open-to-all default for unspecified eligibility. */
 export const OFFICIAL_DEPARTMENTS: Record<string, Partial<DepartmentItem> & { events: CompetitionEvent[] }> = {
+  'arts-commerce-dept': {
+    domain: 'Visual Challenges, Creative Video & Mystery Solving',
+    description: 'Pictionary, creative video making and a campus mystery challenge for students from all branches.',
+    events: [
+      event(SOURCES.arts, 'ac-1', "Pictionary", "A picture will be displayed on the LCD screen, and participants must identify it as quickly as possible. The participant who correctly identifies the picture first will be declared the winner and awarded the First Prize.", { schedule: '20 February 2027, 11:30 AM', venue: "CE-104", eligibility: 'Students from all branches', category: 'Cultural', coordinators: [faculty("Dr B Arun Kumar", "9618306661")], awards: "First prize" }),
+      event(SOURCES.arts, 'ac-2', "THINK CREATE WIN", "Participants will submit one creative video each. All videos will be screened in front of the judges, who will select the best three videos and award First, Second, and Third Prizes.", { schedule: '20 February 2027, 11:30 AM', venue: "CE-105", eligibility: 'Students from all branches', category: 'Cultural', coordinators: [faculty("Dr B Arun Kumar", "9618306661")], awards: "First, second and third prizes" }),
+      event(SOURCES.arts, 'ac-3', "The Missing File", "A thrilling mystery-solving game where participants follow hidden clues across the university campus to discover a secret room. Inside, they solve puzzles and decode messages to find the missing file. The team that finds the file in the shortest time will be declared the winner.", { schedule: '20 February 2027, 11:30 AM', venue: "CE-106", eligibility: 'Students from all branches', category: 'Cultural', coordinators: [faculty("Dr Aisha Ibrahim Mohammed", "9656520462")] }),
+    ],
+  },
+  cse: {
+    domain: 'Computing, Creativity & Team Challenges',
+    description: 'Ten technical and non-technical events covering machine learning, coding, website refinement, AI advertisements, simulations, puzzles and festival coverage.',
+    events: [
+      event(SOURCES.cse, 'cse-1', "RAPID ML", "Teams receive one common dataset, supporting CSV files, and a defined prediction task. They build a reproducible model, validate it correctly, and present a short explanation of their choices.", {
+        eligibility: 'Students from all branches', teamSize: "3-4 members", category: "Technical", format: "Technical",
+        rules: ["Recommended duration: 3 hours.", "Organizers provide the same data, task, software environment, and scoring metric to every team.", "Provide a labeled training file and a separate hidden test file; teams must not use the hidden labels.", "Allow only the listed offline tools and preinstalled libraries. No external data, internet lookup, or pretrained model unless explicitly supplied to every team.", "Require a saved prediction file, runnable notebook or script, and a brief report describing the validation split, metric, and main approach.", "Score primarily on hidden-test performance, then reproducibility and explanation. Penalize data leakage or missing submissions."],
+      }),
+      event(SOURCES.cse, 'cse-2', "MONOPOLY", "A team-based virtual stock-market game. Teams of four manage a virtual ₹10 lakh starting portfolio across four or five fictional companies. A live market board shows prices, followed by three news-driven market rounds with price falls and recoveries. The team with the highest final portfolio value wins.", {
+        eligibility: 'Students from all branches', teamSize: "4 members", category: "Technical", format: "Technical",
+        rules: ["Use fictional companies and virtual credits only; there is no real-money payment, prize trading, or investment account.", "Give every team the same starting capital, opening prices, public information, and trade windows. Display one shared market board.", "Suggested flow: 10–15 minutes of opening observation and initial trading, then three rounds of news, a timed trade window, and a recovery or settlement update.", "Use the website for the live prices, trade submissions, transaction log, portfolio values, and leaderboard. Moderators publish the same news and pre-set price changes for every team.", "Teams may buy or sell only during open windows. No borrowing, short selling, or negative cash balance. Set a maximum holding per company to discourage all-in bets.", "Final score = remaining virtual cash + the marked-to-market value of shares. Use a published tie-breaker, such as fewer rule violations, then higher cash balance."],
+      }),
+      event(SOURCES.cse, 'cse-3', "CODE QUEST", "A three-stage coding contest that moves from quick concept checks to debugging and then original coding. Early rounds qualify teams for the final so participants need both breadth and hands-on skill.", {
+        eligibility: 'Students from all branches', teamSize: "2-3 members", category: "Technical", format: "Technical",
+        rules: ["Round 1 — MCQs (25 minutes): individual or team answers on programming fundamentals, data structures, and logic. Use this round to select qualifiers.", "Round 2 — Debugging (45 minutes): teams fix short programs with seeded bugs; score on passing tests and time.", "Round 3 — Coding (50 minutes): solve one or two problems with visible and hidden test cases.", "Publish permitted languages, scoring, penalties, and qualification cutoffs before the event. Provide identical machines or a controlled online judge."],
+      }),
+      event(SOURCES.cse, 'cse-4', "WEBSITE REVAMP", "Teams receive the same rough AI-generated website and a short user brief. They refine the interface and implementation so the result is clearer, more usable, and visually consistent while still meeting the brief.", {
+        eligibility: 'Students from all branches', teamSize: "2-3 members", category: "Technical", format: "Technical",
+        rules: ["Recommended duration: 2–3 hours.", "Provide identical starter files, a local development environment, and the same design brief.", "Keep the scope to front-end refinement; define in advance whether teams may use AI tools, external assets, or internet access.", "Require a working local page and a short explanation of key design decisions.", "Judge against a common rubric: usability and brief fit, visual hierarchy, responsiveness, accessibility basics, and working interactions.", "Test every entry using the same screen sizes and checklist."],
+      }),
+      event(SOURCES.cse, 'cse-5', "AI ADVERTISEMENT DEVELOPMENT", "Teams use AI-assisted tools to create a 45–60 second advertisement for a product supplied by the organizers. The final video should communicate one clear idea, fit the intended audience, and feel like a complete ad.", {
+        eligibility: 'Students from all branches', teamSize: "3-4 members", category: "Technical", format: "Technical",
+        rules: ["Recommended duration: 2–3 hours.", "Give each team the same product facts and audience brief; do not require claims that are not in the brief.", "Announce the approved tools and export format before the event. Teams may use tools such as Google Flow if organizers provide access.", "Submit one 45–60 second video and a brief note listing the tools and assets used.", "Judge concept and product fit, storytelling, visual and sound quality, originality, and adherence to the brief.", "Use only assets the organizers approve for the event and screening."],
+      }),
+      event(SOURCES.cse, 'cse-6', "IPL AUCTION", "Teams act as franchise owners and build a balanced squad by bidding on a shared player list.", {
+        eligibility: 'Students from all branches', teamSize: "4-5 members", category: "Management", format: "Non-technical",
+        rules: ["Recommended duration: 60–90 minutes.", "Give each team the same virtual purse; use a fixed player pool and published base prices.", "Set roster size and role requirements (for example, batters, bowlers, all-rounders, and wicketkeepers) before bidding.", "Run a live auction with fixed bid increments and one auctioneer or web-based interface. Teams cannot exceed their purse or roster limit.", "Score on completing a valid squad, role balance, and remaining purse under a rubric announced in advance. The auction is simulated; no real transactions."],
+      }),
+      event(SOURCES.cse, 'cse-7', "WHISPER CHALLENGE", "A player wearing headphones tries to identify a phrase spoken by a teammate. Teams earn points for accurate guesses within timed turns.", {
+        eligibility: 'Students from all branches', teamSize: "2 members", category: "Cultural", format: "Non-technical",
+        rules: ["Provide the same headphone setting and a phrase list of comparable difficulty.", "The speaker may repeat the phrase but may not spell it, gesture, or use another clue.", "Set a fixed time per turn and award one point per exact or pre-approved close answer.", "Rotate speaker and guesser between turns; highest score wins, with a tie-break phrase if needed."],
+      }),
+      event(SOURCES.cse, 'cse-8', "CYBER MYSTERY", "Teams investigate a prepared fictional room or evidence scene, find linked clues, and solve a final mystery. The challenge rewards observation, teamwork, and sound reasoning.", {
+        eligibility: 'Students from all branches', teamSize: "3-5 members", category: "Cultural", format: "Non-technical",
+        rules: ["Recommended duration: 30–45 minutes.", "Use a staged, safe environment with clues that lead in a clear sequence. Do not use real personal data, real credentials, or hazardous props.", "Give all teams the same starting brief and access to the same clue set. Use hint cards so teams can request help at a published time or point cost.", "Teams submit a final answer plus the evidence trail that supports it.", "Rank first by correct solution and required evidence, then by completion time; apply a published penalty for hints. Record start and finish times."],
+      }),
+      event(SOURCES.cse, 'cse-9', "SUPRAGNA 2K27 SHOOT", "Teams film highlights from Day 1, edit a short recap, and submit it for screening and winner announcement on Day 2.", {
+        eligibility: 'Students from all branches', teamSize: "2-4 members", category: "Cultural", format: "Non-technical",
+        rules: ["Organizers announce filming zones, submission format, and the Day 2 deadline before filming starts.", "Capture event highlights without disrupting competitions. Obtain consent before close-up interviews or identifiable participant features.", "Submit one edited recap with clear titles and audible dialogue or music.", "Judge event coverage, storytelling, editing and sound, factual accuracy, and audience impact. Screen entries and announce the winner on Day 2."],
+      }),
+      event(SOURCES.cse, 'cse-10', "TREASURE HUNT", "Teams follow a chain of clues around approved campus locations and solve a final puzzle to find the treasure.", {
+        eligibility: 'Students from all branches', teamSize: "3-5 members", category: "Cultural", format: "Non-technical",
+        rules: ["Recommended duration: 60–90 minutes.", "Use only organizer-approved, accessible locations; no running into roads, restricted areas, or active event spaces.", "Give every team the same first clue and equivalent clue paths. Use sealed clue stations or a check-in marshal at each checkpoint.", "Teams may request a limited number of hints; record each hint and completion time.", "Require teams to solve the final clue and check in with the marshal. Rank by correct completion time, with hint penalties and a clear tie-breaker."],
+      }),
+    ],
+  },
   mba: {
     name: 'Business Management',
     domain: 'Management, Markets & Leadership',
     description: 'Formal and informal management events covering business knowledge, stock trading, product ideas, leadership, auctions and cinema quizzes.',
-    publishedContacts: [faculty('Dr. N. Sailaja', '9985363456'), faculty('Mr. Akshay Kumar', '9642417937'), student('P. Ajay', '7702510288'), student('P. Sujan', '6300372930')],
+    publishedContacts: [faculty('Dr. N. Sailaja', '9985363456'), faculty('Mr. Ch. Akshay Kumar', '9642417937'), student('P. Ajay', '7702510288'), student('P. Sujan', '6300372930')],
     events: [
       event(SOURCES.mba, 'mba-1', 'Corporate Chanakya', 'Test your knowledge of core management concepts, contemporary corporate affairs, business economics, finance, marketing, human resources, entrepreneurship and general aptitude.', {
+        schedule: '19 February 2027, 11:30 AM', venue: 'ME 124',
         category: 'Management', format: 'Formal', eligibility: 'Graduates and postgraduates', teamSize: '2-3 members',
         coordinators: [faculty('Ms. Ruchi Shukla', '7782837151'), faculty('Dr. B. Hari Babu', '9985466701')],
       }),
       event(SOURCES.mba, 'mba-2', 'What’s Your Worth', 'Simulate real-time stock trading using the open outcry system, vocally bidding and asking for stock prices.', {
+        schedule: '19 February 2027, 11:30 AM', venue: 'ME 304',
         category: 'Management', format: 'Formal', eligibility: 'Graduates and postgraduates', teamSize: '2-3 members', coordinators: [faculty('Dr. K. Raghuveer', '9441064888')],
       }),
       event(SOURCES.mba, 'mba-3', 'Market Mania', 'An industry such as technology, healthcare, FMCG or sustainability is assigned on the spot. Brainstorm and finalise a business or product idea.', {
+        schedule: '19 February 2027, 11:30 AM', venue: 'ME 205',
         category: 'Management', format: 'Formal', eligibility: 'Graduates and postgraduates', teamSize: '2-3 members', coordinators: [faculty('Dr. T. Prameela', '8333883586')],
       }),
       event(SOURCES.mba, 'mba-4', 'Next-Gen Manager', 'Tackle real-world business scenarios that test your ability to innovate, strategise and lead in a rapidly evolving corporate environment.', {
+        schedule: '19 February 2027, 11:30 AM', venue: 'ME 305',
         category: 'Management', format: 'Formal', eligibility: 'Graduates and postgraduates', teamSize: 'Individual', coordinators: [faculty('Dr. Swarnamai Tiwari', '7005038606')],
       }),
-      event(SOURCES.mba, 'mba-5', 'Inter-Premier League (IPL) - Auction Arena', 'Build team spirit and group dynamism through financial decision-making, investment decisions and bidding techniques.', {
+      event(SOURCES.mba, 'mba-5', 'University Premier League (IPL Auction)', 'Build team spirit and group dynamism through financial decision-making, investment decisions and bidding techniques.', {
+        schedule: '19 February 2027, 11:30 AM', venue: 'ME 110',
         category: 'Management', format: 'Informal', eligibility: 'Graduates and postgraduates', teamSize: '2-3 members', coordinators: [faculty('Mr. Ch. Akshay Kumar', '9642417937')],
       }),
       event(SOURCES.mba, 'mba-6', 'Chitralahari', 'A fun, interactive meme and movie quiz testing cinema knowledge, observation, teamwork, quick decision-making and speed through visual and meme questions.', {
+        schedule: '19 February 2027, 2:00 PM', venue: 'ME 205',
         category: 'Cultural', format: 'Informal', eligibility: 'Graduates and postgraduates', teamSize: '2-3 members', coordinators: [faculty('Dr. Shahnazuddin', '7661025903'), faculty('Mr. Ch. Akshay Kumar', '9642417937')],
       }),
     ],
