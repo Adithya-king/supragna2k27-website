@@ -12,4 +12,3 @@
   .ev-rows > li .ev-row-copy, .ev-rows > li.is-right .ev-row-copy { justify-items: center; }
   .ev-rows .medallion { --size: 150px; }
 }
-.events-heading-coil .dragon-canvas.events-heading-depth { z-index: 4; }
