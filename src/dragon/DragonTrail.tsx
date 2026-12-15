@@ -1,4 +1,6 @@
 import { canvas2d } from '../utils/canvas';
+import { headingCoil, headingRelease, blendHeadingSpine, type HeadingBox } from './eventsHeadingCoil';
+import { headingDepthMask } from './eventsHeadingMask';
 import DragonLoading from './DragonLoading';
 import { useEffect, useRef, useState } from 'react';
 import type { Pt } from './draw';
@@ -19,7 +21,7 @@ import { circleApproach, circleBridge, circleExit, circleSpine } from './schoolC
  * Scroll moves the head along the path and an idle wave keeps it breathing.
  * Turns may extend off-screen so the body never gets squeezed against the viewport edge.
  */
-export default function DragonTrail({ variant = 'default' }: { variant?: 'default' | 'about' }) {
+export default function DragonTrail({ variant = 'default' }: { variant?: 'default' | 'about' | 'events' }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const glRef = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
@@ -34,6 +36,9 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     const PER = 24;
     let vw = 0, vh = 0, dpr = 1, W = 40, L = 1000;
     let path: Path | null = null;
+    let heading: HeadingBox | undefined;
+    let coil: ReturnType<typeof headingCoil> | undefined;
+    let headingBlend = headingRelease(window.scrollY, window.innerHeight);
     let aboutProfileDistance: number | undefined;
     let isSchoolRow = false;
     let circleRange: [number, number] | undefined;
@@ -60,6 +65,13 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       d3.resize(vw, vh, Math.min(window.devicePixelRatio || 1, vw <= 760 ? 1.5 : 1.75));
       L = d3.lengthFor(W, true);
       const sy = window.scrollY;
+      if (variant === 'events') {
+        const title = document.querySelector<HTMLElement>('.events-heading-coil .page-band h1');
+        const box = title?.getBoundingClientRect();
+        heading = box ? { left: box.left, top: box.top + sy, width: box.width, height: box.height } : undefined;
+        coil = heading ? headingCoil(heading, vw) : undefined;
+        if (heading && title) d3.setHeadingOcclusion({ ...heading, top: heading.top - sy }, headingDepthMask(title));
+      }
       const els = [...document.querySelectorAll<HTMLElement>('[data-dragon]')]
         // Phones have no inter-column gutter: begin at the school medallions
         // rather than drawing the long body across the introductory paragraphs.
@@ -229,7 +241,16 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         const onStage = maxY > -W * 4 && minY < vh + W * 4;
         L = d3.lengthFor(W, true);
         const profileStart = aboutProfileDistance === undefined ? undefined : (aboutProfileDistance - (s - L)) / L;
-        if (onStage && d3.ready) d3.setSpine(spine, W, profileStart, travelSpeed);
+        const requested = coil ? headingRelease(window.scrollY, vh) : 1;
+        headingBlend = reduce ? requested : headingBlend + (requested - headingBlend) * (1 - Math.exp(-dt * 9));
+        if (Math.abs(headingBlend - requested) < .0001) headingBlend = requested;
+        const release = headingBlend;
+        if (variant === 'events') gl.classList.toggle('events-heading-depth', release < 1);
+        if (coil && heading && release < 1 && d3.ready) {
+          const initial = coil.points.map(p => ({ ...p, y: p.y - sy }));
+          d3.setHeadingOcclusion({ ...heading, top: heading.top - sy });
+          d3.setSpine(blendHeadingSpine(initial, spine, release), coil.width + (W - coil.width) * release, .82 * (1 - release), travelSpeed);
+        } else if (onStage && d3.ready) { d3.setHeadingOcclusion(); d3.setSpine(spine, W, profileStart, travelSpeed); }
         else d3.visible = false;
         d3.render();
         const mouth = d3.mouth(W);
@@ -247,6 +268,11 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     const ro = new ResizeObserver(() => { build(); kick(); });
     ro.observe(document.body);
     ro.observe(cv);
+    const headingElement = variant === 'events' ? document.querySelector('.events-heading-coil .page-band h1') : null;
+    if (headingElement) ro.observe(headingElement);
+    const remeasureHeading = () => { if (!disposed) { build(); kick(); } };
+    headingElement?.addEventListener('animationend', remeasureHeading);
+    if (headingElement) void document.fonts.ready.then(remeasureHeading);
     window.addEventListener('scroll', kick, { passive: true });
     build();
     kick();
@@ -256,6 +282,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       cancelAnimationFrame(raf);
       d3.release();
       ro.disconnect();
+      headingElement?.removeEventListener('animationend', remeasureHeading);
       window.removeEventListener('scroll', kick);
       motion.removeEventListener('change', onMotion);
       document.removeEventListener('visibilitychange', onVisibility);
