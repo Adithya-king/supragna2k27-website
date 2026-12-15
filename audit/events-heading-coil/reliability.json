@@ -1,0 +1,22 @@
+[
+  {
+    "width": 390,
+    "models": 1,
+    "scrollReverseResizeReducedMotionNavigation": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "models": 1,
+    "scrollReverseResizeReducedMotionNavigation": true,
+    "errors": []
+  },
+  {
+    "mode": "webgl",
+    "fallbackAndNavigation": true
+  },
+  {
+    "mode": "canvas",
+    "fallbackAndNavigation": true
+  }
+]

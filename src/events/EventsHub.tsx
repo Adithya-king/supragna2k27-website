@@ -3,6 +3,7 @@ import PageShell from '../site/PageShell';
 import DragonTrail from '../dragon/LazyDragonTrail';
 import { CentralEventsGrid } from '../site/Sections';
 import { useGo, siteHref } from '../site/nav';
+import { useLocation } from 'react-router-dom';
 import { SCHOOLS } from '../data/festival';
 import { schoolsConfigMap } from '../data/schoolsData';
 import './events.css';
@@ -10,15 +11,17 @@ import './events.css';
 /** /events and /schools: central events, then each school on the dragon's path. */
 export default function EventsHub() {
   const go = useGo();
+  const eventsHeading = useLocation().pathname.replace(/\/$/, '') === '/events';
   return (
     <PageShell
+      className={eventsHeading ? 'events-heading-coil' : ''}
       kanji="祭"
       eyebrow="19 & 20 February 2027"
       title={<>Events <span className="gold">&amp; competitions</span></>}
       lede="Explore the six central events from the festival poster. Explore the schools below for their full event lists, eligibility and rules."
     >
       <PageMetadata><title>Events & Competitions | SUPRAGNA 2K27</title></PageMetadata>
-      <DragonTrail />
+      <DragonTrail variant={eventsHeading ? 'events' : 'default'} />
       <span className="ev-anchor" data-dragon="0" aria-hidden="true" />
       <section className="sp-section ev-central" aria-labelledby="ev-central-h">
         <div className="wrap">

@@ -55,6 +55,24 @@ export class Dragon3D {
   private lastFrame = performance.now();
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private environment?: THREE.WebGLRenderTarget;
+  private headingMask?: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  /** Events-only depth occluder: the HTML remains visible and selectable through alpha. */
+  setHeadingOcclusion(box?: { left: number; top: number; width: number; height: number }, glyphs?: HTMLCanvasElement) {
+    if (!box) { if (this.headingMask) this.headingMask.visible = false; return; }
+    if (!this.headingMask) {
+      this.headingMask = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, alphaTest: .3 }));
+      this.headingMask.renderOrder = -1;
+      this.scene.add(this.headingMask);
+    }
+    if (glyphs) {
+      this.headingMask.material.map?.dispose();
+      this.headingMask.material.map = new THREE.CanvasTexture(glyphs);
+      this.headingMask.material.needsUpdate = true;
+    }
+    this.headingMask.visible = true;
+    this.headingMask.position.set(box.left + box.width / 2, -box.top - box.height / 2, 0);
+    this.headingMask.scale.set(box.width, box.height, 1);
+  }
   private contextLost = false;
   private renderedVisible = false;
   private motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -191,6 +209,7 @@ export class Dragon3D {
       for (const material of this.ownedMaterials) material.dispose();
       this.ownedMaterials.clear();
       this.scene.clear(); this.actor = undefined; this.pose = undefined; this.points = [];
+      this.headingMask?.geometry.dispose(); this.headingMask?.material.map?.dispose(); this.headingMask?.material.dispose(); this.headingMask = undefined;
       // Geometry and decoded source textures remain shared; materials are route-owned.
       this.environment?.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();
     }, 0);
