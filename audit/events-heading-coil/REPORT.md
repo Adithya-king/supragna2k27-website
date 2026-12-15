@@ -1,3 +1,5 @@
+> Superseded: this implementation was rejected and removed. See ../events-dragon-restoration/REPORT.md for the restoration and its limitations.
+
 # Events heading dragon wrap
 
 The Events route uses a responsive open serpentine wrap fitted to the existing HTML heading. The existing long dragon armature enforces broad anatomical turning radii: a closed oval at the title's height forced the neck out of frame. The final pose is deliberately an open wrap, not a full closed coil. No anatomical limits or dragon assets were changed.
